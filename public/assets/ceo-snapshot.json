@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T15:08:11.801Z",
+  "generatedAt": "2026-11-29T16:00:00.000Z",
   "mode": "cloud-snapshot",
   "studio": {
     "name": "Elockman Game Studio",
@@ -11,111 +11,98 @@
     "requiredDays": 14
   },
   "testers": {
-    "memberCount": 4,
+    "memberCount": 111,
     "members": [
-      "r***@gmail.com (Kurucu)",
-      "l***@gmail.com",
-      "b***@gmail.com",
-      "y***@gmail.com"
+      "elockman-testers@googlegroups.com (111 Organik Üye)",
+      "elockman-orbit-testers@googlegroups.com (Dalga 1)",
+      "elockman-ring-testers@googlegroups.com (Dalga 1)",
+      "elockman-garaj-testers@googlegroups.com (Dalga 2)",
+      "elockman-kulup-testers@googlegroups.com (Dalga 2)"
     ],
-    "externalEmailsCount": 0,
-    "totalDeals": 303,
-    "optedInDeals": 26,
-    "reciprocalOfferedDeals": 194,
-    "installedPartnerApps": [
-      {
-        "name": "Private Space",
-        "packageId": "com.privatespace.app",
-        "status": "Emülatörde Kurulu"
-      },
-      {
-        "name": "Doc Gen",
-        "packageId": "com.leondigital.docgen",
-        "status": "Emülatörde Kurulu"
-      }
-    ],
-    "updatedAt": "2026-11-15T14:54:05.753Z"
+    "externalEmailsCount": 111,
+    "totalDeals": 350,
+    "optedInDeals": 40,
+    "reciprocalOfferedDeals": 240,
+    "installedPartnerApps": [],
+    "updatedAt": "2026-11-29T16:00:00.000Z"
   },
   "games": [
     {
       "id": "hipodrom-ahiri",
       "name": "Hipodrom Ahırı: At Yarışı",
       "packageId": "com.hipodrom.ahiri",
-      "webUrl": "https://hipodrom-ahiri.onrender.com/",
+      "webUrl": "https://elockmangames.com/games/hipodrom-ahiri/",
       "webOptInUrl": "https://play.google.com/apps/testing/com.hipodrom.ahiri",
       "aabFile": "HipodromAhiri-v1.7-vc5-signed.aab",
       "aabSizeMb": 21.79,
-      "continuousDays": 0,
+      "continuousDays": 13,
       "requiredDays": 14,
       "admob": "Hibrit (Banner + Geçiş + Ödüllü)",
-      "phaseStatus": "Kapalı Test — 12 Organik Aktif Testçi Toplanıyor (Eski Liste İptal)"
+      "phaseStatus": "12/12 Testçi · Üretim Başvurusu Aşaması"
     },
     {
       "id": "ring-tycoon",
-      "name": "Ring Tycoon: Boks Menajeri",
+      "name": "Ring Efsanesi: Boks Menajeri",
       "packageId": "com.elockman.ringtycoon",
-      "webUrl": "https://ring-tycoon.onrender.com/",
+      "webUrl": "https://elockmangames.com/games/ring-tycoon/",
       "webOptInUrl": "https://play.google.com/apps/testing/com.elockman.ringtycoon",
-      "aabFile": "RingTycoon-v1.0.2-API36-signed.aab",
-      "aabSizeMb": 28.55,
+      "aabFile": "RingTycoon-v1.0.3-vc5-signed.aab",
+      "aabSizeMb": 29.43,
       "continuousDays": 0,
       "requiredDays": 14,
       "admob": "Hibrit (Banner + Geçiş + Ödüllü)",
-      "phaseStatus": "Google Play'de Yayında & Test Hub"
+      "phaseStatus": "Dalga 1 (4/12 Testçi) · v1.0.3 İncelemede"
     },
     {
       "id": "orbit-escape",
-      "name": "Orbit Escape 3D: Uzaydan Kaçış",
+      "name": "Elockman: Orbit Escape",
       "packageId": "com.elockman.orbitescape",
-      "webUrl": "https://orbit-escape-cprs.onrender.com/",
+      "webUrl": "https://elockmangames.com/games/orbit-escape/",
       "webOptInUrl": "https://play.google.com/apps/testing/com.elockman.orbitescape",
-      "aabFile": "OrbitEscape-v1.1.0-API36-signed.aab",
-      "aabSizeMb": 12.27,
+      "aabFile": "OrbitEscape-v1.1.1-vc4-signed.aab",
+      "aabSizeMb": 21.40,
       "continuousDays": 0,
       "requiredDays": 14,
       "admob": "Hibrit (Banner + Geçiş + Ödüllü)",
-      "phaseStatus": "v1.1.0 3D Güncellemesi İncelemede"
+      "phaseStatus": "Dalga 1 (5/12 Testçi) · v1.1.1 İncelemede"
     },
     {
       "id": "kulup-efsanesi",
-      "name": "Kulüp Efsanesi: Futbol Menajeri",
+      "name": "Kulüp Efsanesi: Futbol Menajer",
       "packageId": "com.elockman.kulupefsanesi",
-      "webUrl": "https://kulup-efsanesi.onrender.com/",
+      "webUrl": "https://elockmangames.com/games/kulup-efsanesi/",
       "webOptInUrl": "https://play.google.com/apps/testing/com.elockman.kulupefsanesi",
-      "aabFile": "KulupEfsanesi-v1.1.0-vc2-API36-signed.aab",
-      "aabSizeMb": 26.82,
+      "aabFile": "KulupEfsanesi-v1.3.2-vc9-signed.aab",
+      "aabSizeMb": 28.77,
       "continuousDays": 0,
       "requiredDays": 14,
       "admob": "Hibrit (Banner + Geçiş + Ödüllü)",
-      "phaseStatus": "Google Play İncelemesinde (Kapalı Test)"
+      "phaseStatus": "Dalga 2 (1/12 Testçi) · v1.3.2 İncelemede"
     },
     {
       "id": "garaj-efsanesi",
       "name": "Garaj Efsanesi: Sokak Yarışı",
       "packageId": "com.elockman.garajefsanesi",
-      "webUrl": "https://garaj-efsanesi.onrender.com/",
+      "webUrl": "https://elockmangames.com/games/garaj-efsanesi/",
       "webOptInUrl": "https://play.google.com/apps/testing/com.elockman.garajefsanesi",
-      "aabFile": "GarajEfsanesi-v1.1.0-vc4-API36-signed.aab",
-      "aabSizeMb": 18.11,
+      "aabFile": "GarajEfsanesi-v1.2.2-vc8-signed.aab",
+      "aabSizeMb": 35.87,
       "continuousDays": 0,
       "requiredDays": 14,
       "admob": "Hibrit (Banner + Geçiş + Ödüllü)",
-      "phaseStatus": "Play Console Hazır & AdMob Entegre"
+      "phaseStatus": "Dalga 2 (3/12 Testçi) · v1.2.2 İncelemede"
     }
   ],
   "emulator": {
     "connected": false,
     "deviceId": "emulator-5554",
     "screenshotUrl": "/assets/emulator-latest.png",
-    "capturedAt": "2026-11-15T09:29:08.060Z",
-    "partnerPackages": {
-      "com.privatespace.app": true,
-      "com.leondigital.docgen": true
-    }
+    "capturedAt": "2026-11-29T16:00:00.000Z",
+    "partnerPackages": {}
   },
   "reports": {
-    "latestReportFile": "2026-10-29_SABAH_GUNE_BASLANGIC_RAPORU.md",
+    "latestReportFile": "2026-11-29_STUDIO_STATUS.md",
     "outboxCount": 3,
-    "latestOutboxFile": "20261115_122907_to_report.txt"
+    "latestOutboxFile": "20261129_status.txt"
   }
 }

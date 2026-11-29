@@ -117,4 +117,109 @@ document.addEventListener('DOMContentLoaded', function () {
       window.location.href = 'mailto:contact@elockmangames.com?subject=' + subject + '&body=' + body;
     });
   }
+
+  // Single-Game Focus Mode for Test Hub (?game=kulup|garaj|ring|orbit|hipodrom)
+  var hubTitleEl = document.getElementById('test-title');
+  var hubGrid = document.querySelector('.test-grid');
+  if (hubTitleEl && hubGrid) {
+    var GAME_MAP = {
+      kulup: {
+        cardId: 'kulup-efsanesi',
+        groupUrl: 'https://groups.google.com/g/elockman-kulup-testers',
+        nameTr: 'Kulüp Efsanesi: Futbol Menajer',
+        nameEn: 'Club Legend: Football Manager',
+        fbValue: 'Kulüp Efsanesi'
+      },
+      garaj: {
+        cardId: 'garaj-efsanesi',
+        groupUrl: 'https://groups.google.com/g/elockman-garaj-testers',
+        nameTr: 'Garaj Efsanesi: Sokak Yarışı',
+        nameEn: 'Garage Legend: Street Racing',
+        fbValue: 'Garaj Efsanesi'
+      },
+      ring: {
+        cardId: 'ring-efsanesi',
+        groupUrl: 'https://groups.google.com/g/elockman-ring-testers',
+        nameTr: 'Ring Efsanesi: Boks Menajeri',
+        nameEn: 'Ring Legend: Boxing Tycoon',
+        fbValue: 'Ring Efsanesi'
+      },
+      orbit: {
+        cardId: 'orbit-escape',
+        groupUrl: 'https://groups.google.com/g/elockman-orbit-testers',
+        nameTr: 'Elockman: Orbit Escape',
+        nameEn: 'Elockman: Orbit Escape',
+        fbValue: 'Orbit Escape'
+      },
+      hipodrom: {
+        cardId: 'hipodrom-ahiri',
+        groupUrl: 'https://groups.google.com/g/elockman-testers',
+        nameTr: 'Hipodrom Ahırı',
+        nameEn: 'Hippodrome Stable',
+        fbValue: 'Hipodrom Ahırı'
+      }
+    };
+    var params = new URLSearchParams(window.location.search);
+    var slug = (params.get('game') || '').trim().toLowerCase();
+    var cfg = GAME_MAP[slug];
+    if (cfg) {
+      var curLang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+      var subEl = document.getElementById('hubSubtitle');
+      var groupBtn = document.getElementById('hubGroupBtn');
+      var groupBtnText = document.getElementById('hubGroupBtnText');
+      var availTitle = document.getElementById('available-games');
+
+      hubTitleEl.setAttribute('data-copy-tr', cfg.nameTr + ' — Kapalı Test');
+      hubTitleEl.setAttribute('data-copy-en', cfg.nameEn + ' — Closed Test');
+      hubTitleEl.textContent = curLang === 'en' ? (cfg.nameEn + ' — Closed Test') : (cfg.nameTr + ' — Kapalı Test');
+
+      if (subEl) {
+        subEl.setAttribute('data-copy-tr', '1. Adım: Aşağıdaki butondan ' + cfg.nameTr + ' Google Grubuna katıl. 2. Adım: Web Opt-In ve Google Play indirme adımlarını tamamla.');
+        subEl.setAttribute('data-copy-en', 'Step 1: Join the dedicated ' + cfg.nameEn + ' Google Group below. Step 2: Complete Web Opt-In and install from Google Play.');
+        subEl.textContent = curLang === 'en' ? subEl.getAttribute('data-copy-en') : subEl.getAttribute('data-copy-tr');
+      }
+      if (groupBtn) groupBtn.href = cfg.groupUrl;
+      if (groupBtnText) {
+        groupBtnText.setAttribute('data-copy-tr', '1. ' + cfg.nameTr + ' Grubuna Katıl ↗');
+        groupBtnText.setAttribute('data-copy-en', '1. Join ' + cfg.nameEn + ' Group ↗');
+        groupBtnText.textContent = curLang === 'en' ? groupBtnText.getAttribute('data-copy-en') : groupBtnText.getAttribute('data-copy-tr');
+      }
+      if (availTitle) {
+        availTitle.setAttribute('data-copy-tr', cfg.nameTr);
+        availTitle.setAttribute('data-copy-en', cfg.nameEn);
+        availTitle.textContent = curLang === 'en' ? cfg.nameEn : cfg.nameTr;
+      }
+
+      var cards = Array.prototype.slice.call(hubGrid.querySelectorAll('.test-card'));
+      cards.forEach(function (card) {
+        if (card.id !== cfg.cardId) {
+          card.style.display = 'none';
+          card.setAttribute('data-hidden-by-focus', '1');
+        }
+      });
+      hubGrid.style.gridTemplateColumns = 'minmax(280px, 640px)';
+      hubGrid.style.justifyContent = 'center';
+
+      var toggleWrap = document.createElement('div');
+      toggleWrap.style.textAlign = 'center';
+      toggleWrap.style.marginTop = '18px';
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'button button--quiet button--small';
+      toggleBtn.setAttribute('data-copy-tr', 'Diğer stüdyo oyunlarını da göster');
+      toggleBtn.setAttribute('data-copy-en', 'Show all studio games');
+      toggleBtn.textContent = curLang === 'en' ? 'Show all studio games' : 'Diğer stüdyo oyunlarını da göster';
+      toggleBtn.addEventListener('click', function () {
+        cards.forEach(function (c) { c.style.display = ''; });
+        hubGrid.style.gridTemplateColumns = '';
+        hubGrid.style.justifyContent = '';
+        toggleWrap.remove();
+      });
+      toggleWrap.appendChild(toggleBtn);
+      hubGrid.parentNode.appendChild(toggleWrap);
+
+      var fbGameEl = document.getElementById('fbGame');
+      if (fbGameEl) fbGameEl.value = cfg.fbValue;
+    }
+  }
 });
