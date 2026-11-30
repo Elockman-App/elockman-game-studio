@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$Root = "c:\Projeler\studio\elockman-game-studio\AI-GELEN"
 )
 
@@ -100,6 +100,7 @@ if (Test-Path $asoRoot) {
       $h = $srcImg.Height
       $srcImg.Dispose()
 
+      $ratio = $w / [Math]::Max(1, $h)
       if ($low -match "altılı|altili|boksör|boksor|seti") {
         Split-Grid -SrcPath $f.FullName -OutDir (Join-Path $targetDir "2d_grid") -Prefix "${slug}_item" -Cols 2 -Rows 3 -TargetSize 512
         $processed++
@@ -109,11 +110,11 @@ if (Test-Path $asoRoot) {
       } elseif ($low -match "ortografik|turnaround|üçlü|uclu") {
         Split-Grid -SrcPath $f.FullName -OutDir (Join-Path $targetDir "turnaround") -Prefix "${slug}_view" -Cols 3 -Rows 1 -TargetSize 724
         $processed++
-      } elseif ($low -match "icon|ikon|kalkan|eldiven|yıldız gemisi|yildiz gemisi|tuner coupe" -or ($w -eq $h -and $w -ge 1000)) {
+      } elseif ($w -eq $h -and $w -ge 1000) {
         Resize-Cover -SrcPath $f.FullName -OutPath (Join-Path $targetDir "icon_512.png") -TargetW 512 -TargetH 512 -StripAlpha $true
         Resize-Cover -SrcPath $f.FullName -OutPath (Join-Path $targetDir "icon_1024_appstore.png") -TargetW 1024 -TargetH 1024 -StripAlpha $true
         $processed++
-      } elseif ($low -match "feature|banner|tünel|tunel|arena|kemer" -or ($w -gt $h * 1.4)) {
+      } elseif ($ratio -ge 1.55 -and $ratio -le 1.95) {
         Resize-Cover -SrcPath $f.FullName -OutPath (Join-Path $targetDir "feature_1024x500.png") -TargetW 1024 -TargetH 500 -StripAlpha $true
         $processed++
       }
