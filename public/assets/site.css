@@ -473,7 +473,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .card-shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
   margin: 0 0 16px;
 }
