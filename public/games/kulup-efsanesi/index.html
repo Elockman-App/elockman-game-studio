@@ -39,7 +39,8 @@
       --muted: #86efac;
       --subtext: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
       font-variant-numeric: tabular-nums;
@@ -540,37 +541,19 @@
     .studio {
       position: fixed; inset: 0; z-index: 99999;
       background: #000;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; transition: opacity .5s ease; overflow: hidden;
+      display: grid; place-items: center;
+      cursor: pointer; transition: opacity .45s ease; overflow: hidden;
     }
-    .studio video {
-      width: 100%; height: 100%; object-fit: contain; background: #000; display: block;
-      opacity: 0; transition: opacity .25s ease-in;
+    .studio img {
+      width: min(76vmin, 480px); height: auto;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+      opacity: 0; transform: scale(.94);
+      transition: opacity .85s ease, transform 2.2s ease;
     }
-    .studio video.is-playing { opacity: 1; }
-    .studio video::-webkit-media-controls { display: none !important; }
-    .studio video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-    .studio video::-webkit-media-controls-enclosure { display: none !important; }
-    .studio-fallback {
-      position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 14px; pointer-events: none; opacity: 1; transition: opacity .4s ease;
-    }
-    .studio video.is-playing + .studio-fallback { opacity: 0; }
-    .studio-logo {
-      width: min(50vmin, 160px); height: auto; border-radius: 20px;
-      box-shadow: 0 0 35px rgba(16, 185, 129, 0.35);
-      animation: studioPulse 2.2s infinite ease-in-out;
-    }
-    .studio-text {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-weight: 900; letter-spacing: 3px; font-size: 13px; color: #fff;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
-    }
-    @keyframes studioPulse {
-      0%, 100% { transform: scale(0.97); opacity: 0.88; }
-      50% { transform: scale(1.03); opacity: 1; }
-    }
+    .studio.in img { opacity: 1; transform: scale(1); }
     .studio.out { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+    .studio.out img { opacity: 0; transition: opacity .45s ease; }
     .studio.gone { display: none !important; }
 
     /* Retro CM 01/02 Attribute Grid & Styling */
@@ -799,11 +782,7 @@
 
   <!-- Elockman Game Studio Splash Intro -->
   <div id="studio" class="studio" role="presentation">
-    <video id="studio-video" src="img/elockman_intro.mp4" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
-    <div class="studio-fallback">
-      <img src="img/studio_logo.webp" alt="Elockman Game Studio" class="studio-logo" />
-      <div class="studio-text">ELOCKMAN GAME STUDIO</div>
-    </div>
+    <img src="img/studio_logo.webp" alt="Elockman Game Studio" class="studio-logo" />
   </div>
 
   <!-- TOP BAR -->

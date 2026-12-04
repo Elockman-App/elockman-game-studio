@@ -11,9 +11,10 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #080b18; }
-body { color: var(--ink); font-family: 'Segoe UI', Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { color: var(--ink); font-family: 'Segoe UI', Arial, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button, a { font: inherit; color: inherit; }
 button { border: 0; }
 .game { position: relative; isolation: isolate; width: 100vw; height: 100dvh; min-height: 420px; overflow: hidden; --ship-roll: 0deg; --sector-accent: #72ddff; background: radial-gradient(ellipse at 50% 30%, #25224b 0%, #11152e 48%, #060713 100%); }
@@ -258,72 +259,32 @@ h1 span { color: transparent; -webkit-text-stroke: 1.5px rgba(255,193,93,.98); t
   inset: 0;
   z-index: 99999;
   background: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  transition: opacity .5s ease;
+  transition: opacity .45s ease;
   overflow: hidden;
 }
-.studio video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-  display: block;
-  opacity: 0;
-  transition: opacity .25s ease-in;
-}
-.studio video.is-playing {
-  opacity: 1;
-}
-.studio video::-webkit-media-controls {
-  display: none !important;
-}
-.studio video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-  -webkit-appearance: none;
-}
-.studio video::-webkit-media-controls-enclosure {
-  display: none !important;
-}
-.studio-fallback {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity .4s ease;
-}
-.studio video.is-playing + .studio-fallback {
-  opacity: 0;
-}
-.studio-logo {
-  width: min(50vmin, 160px);
+.studio img {
+  width: min(76vmin, 480px);
   height: auto;
-  border-radius: 20px;
-  box-shadow: 0 0 35px rgba(0, 229, 255, 0.3);
-  animation: studioPulse 2.2s infinite ease-in-out;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity .85s ease, transform 2.2s ease;
 }
-.studio-text {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-weight: 900;
-  letter-spacing: 3px;
-  font-size: 13px;
-  color: #fff;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
-}
-@keyframes studioPulse {
-  0%, 100% { transform: scale(0.97); opacity: 0.88; }
-  50% { transform: scale(1.03); opacity: 1; }
+.studio.in img {
+  opacity: 1;
+  transform: scale(1);
 }
 .studio.out {
   opacity: 0;
   pointer-events: none;
+  transition: opacity .45s ease;
+}
+.studio.out img {
+  opacity: 0;
   transition: opacity .45s ease;
 }
 .studio.gone {

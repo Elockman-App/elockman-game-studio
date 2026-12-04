@@ -465,12 +465,12 @@ function initOrbitAdMob() {
     interMinRuns: 3,
     interGapMs: 180000,
     rewarded: {
-      android: 'ca-app-pub-2933582249051161/5470567761',
-      ios: 'ca-app-pub-2933582249051161/6924902267'
+      android: 'ca-app-pub-2933582249051161/6476019132',
+      ios: 'ca-app-pub-2933582249051161/3232129884'
     },
     interstitial: {
-      android: 'ca-app-pub-2933582249051161/1924886359',
-      ios: 'ca-app-pub-2933582249051161/2246049823'
+      android: 'ca-app-pub-2933582249051161/7789100809',
+      ios: 'ca-app-pub-2933582249051161/6284447448'
     },
     onAudioMute: (muted) => {
       if (!audio.ctx) return;
@@ -2046,12 +2046,11 @@ function seededRandom(seed) {
   };
 }
 
-// Studio Intro Animation (Official Cinematic Video + Branded Splash Logo)
+// Studio Intro Animation (Clean Branded Logo Splash)
 (function studioIntro() {
   const el = document.getElementById('studio');
   if (!el) return;
   if (/[?&](nostudio|arena)/.test(location.search)) { el.remove(); return; }
-  const vid = document.getElementById('studio-video');
   let seen = false;
   try {
     seen = sessionStorage.getItem('elockman_orbit_studio') === '1';
@@ -2067,32 +2066,15 @@ function seededRandom(seed) {
   const end = () => {
     if (done) return;
     done = true;
-    if (vid) { try { vid.pause(); } catch (e) {} }
     el.classList.add('out', 'hide');
     setTimeout(() => {
       el.classList.add('gone');
-      setTimeout(() => el.remove(), 400);
-    }, 500);
+      setTimeout(() => el.remove(), 350);
+    }, 450);
   };
 
-  if (vid) {
-    vid.muted = true;
-    vid.defaultMuted = true;
-    const show = () => vid.classList.add('is-playing');
-    vid.addEventListener('playing', show, { once: true });
-    vid.addEventListener('timeupdate', () => {
-      if (vid.currentTime > 0) show();
-    }, { once: true });
-    setTimeout(show, 1200);
-    const p = vid.play();
-    if (p !== undefined) p.catch(() => {});
-    vid.addEventListener('ended', end);
-    vid.addEventListener('error', end);
-    setTimeout(end, 8500);
-  } else {
-    setTimeout(end, 2600);
-  }
-
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+  setTimeout(end, 2000);
   el.addEventListener('click', end);
   el.addEventListener('touchstart', end, { passive: true });
 })();

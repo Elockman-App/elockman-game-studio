@@ -1,0 +1,25 @@
+# Elockman Game Studio
+
+> Independent mobile game studio based in Ankara, Türkiye, founded by Erdem Lokman. Building polished, offline-friendly arcade, racing, sports management, and tycoon games for Android, iOS, and Web.
+
+## Official Links
+- Website: https://elockmangames.com/
+- Google Play Developer: https://play.google.com/store/apps/dev?id=6034929488947548242
+- Support Email: contact@elockmangames.com
+- Support & FAQ: https://elockmangames.com/support.html
+- Privacy Policy: https://elockmangames.com/privacy.html
+- Terms of Use: https://elockmangames.com/terms.html
+- Account Deletion: https://elockmangames.com/delete-account.html
+
+## Social Media (@elockmangames)
+- YouTube: https://www.youtube.com/@elockmangames
+- Instagram: https://www.instagram.com/elockmangames/
+- TikTok: https://www.tiktok.com/@elockmangames
+- X (Twitter): https://x.com/elockmangames
+
+## Games Portfolio (5 Titles)
+1. **Hipodrom Ahırı: At Yarışı (Horse Racing & Stable Manager)** — Live on Google Play (`com.hipodrom.ahiri`), iOS in App Review. Web playable: https://elockmangames.com/games/hipodrom-ahiri/
+2. **Ring Efsanesi (Ring Tycoon: Boxing Manager)** — Google Play Closed Testing (`com.elockman.ringtycoon`), iOS coming soon. Web playable: https://elockmangames.com/games/ring-tycoon/
+3. **Orbit Escape** — One-tap space arcade runner (`com.elockman.orbitescape`). Web playable: https://elockmangames.com/games/orbit-escape/
+4. **Garaj Efsanesi (Garage Legend)** — Car restoration, tuning & drag racing (`com.elockman.garajefsanesi`). Web playable: https://elockmangames.com/games/garaj-efsanesi/
+5. **Kulüp Efsanesi (Club Legend)** — Football club & stadium manager (`com.elockman.kulupefsanesi`). Web playable: https://elockmangames.com/games/kulup-efsanesi/

@@ -222,4 +222,47 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fbGameEl) fbGameEl.value = cfg.fbValue;
     }
   }
+
+  // Cookie Consent + Conditional GA4 (G-NKHE55TNKG)
+  var CONSENT_KEY = 'elockman_cookie_consent';
+  var banner = document.getElementById('cookieBanner');
+  var btnAccept = document.getElementById('cookieAccept');
+  var btnDecline = document.getElementById('cookieDecline');
+
+  function loadGA4() {
+    if (window.__elockmanGaLoaded) return;
+    window.__elockmanGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-NKHE55TNKG', { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NKHE55TNKG';
+    document.head.appendChild(s);
+  }
+
+  var savedConsent = null;
+  try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+
+  if (savedConsent === 'accepted') {
+    loadGA4();
+  } else if (savedConsent !== 'declined' && banner) {
+    banner.hidden = false;
+  }
+
+  if (btnAccept) {
+    btnAccept.addEventListener('click', function () {
+      try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch (e) {}
+      if (banner) banner.hidden = true;
+      loadGA4();
+    });
+  }
+  if (btnDecline) {
+    btnDecline.addEventListener('click', function () {
+      try { localStorage.setItem(CONSENT_KEY, 'declined'); } catch (e) {}
+      if (banner) banner.hidden = true;
+    });
+  }
 });
