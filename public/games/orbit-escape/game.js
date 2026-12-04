@@ -1376,20 +1376,94 @@ function boot() {
   }
 
   function initSettingsModal() {
+    function refreshAudioPills() {
+      const mBtn = $('#audMusicBtn'), sBtn = $('#audSfxBtn'), aBtn = $('#audAmbBtn');
+      const onStyle = (btn, on) => {
+        if (!btn) return;
+        btn.style.opacity = on ? '1' : '0.45';
+        btn.style.borderColor = on ? 'rgba(56,189,248,.8)' : 'rgba(255,255,255,.15)';
+      };
+      onStyle(mBtn, audioSettings.sound && audioSettings.music > 1);
+      onStyle(sBtn, audioSettings.sound && audioSettings.sfx > 1);
+      onStyle(aBtn, audioSettings.sound && audioSettings.ambience > 1);
+    }
+
+    function refreshCloudUI() {
+      if (!window.ElockmanCloud) return;
+      const cs = window.ElockmanCloud.getStatus();
+      const st = $('#orbitCloudStatus'), g1 = $('#orbitCloudActions'), g2 = $('#orbitCloudSignedActions');
+      if (st) st.textContent = cs.isAnonymous ? 'Misafir' : (cs.email || 'Bağlı');
+      if (g1) g1.hidden = !cs.isAnonymous;
+      if (g2) g2.hidden = cs.isAnonymous;
+    }
+
     function openModal() {
       if (mode === 'playing') pauseRun();
-      if (ui.setMasterToggle) ui.setMasterToggle.checked = audioSettings.sound;
-      if (ui.setMasterRange) ui.setMasterRange.value = audioSettings.master;
-      if (ui.setMasterVal) ui.setMasterVal.textContent = audioSettings.master + '%';
-      if (ui.setMusicRange) ui.setMusicRange.value = audioSettings.music;
-      if (ui.setMusicVal) ui.setMusicVal.textContent = audioSettings.music + '%';
-      if (ui.setSfxRange) ui.setSfxRange.value = audioSettings.sfx;
-      if (ui.setSfxVal) ui.setSfxVal.textContent = audioSettings.sfx + '%';
-      if (ui.setAmbienceRange) ui.setAmbienceRange.value = audioSettings.ambience;
-      if (ui.setAmbienceVal) ui.setAmbienceVal.textContent = audioSettings.ambience + '%';
+      if (ui.setMasterRange) ui.setMasterRange.value = audioSettings.sound ? audioSettings.master : 0;
+      if (ui.setMasterVal) ui.setMasterVal.textContent = (audioSettings.sound ? audioSettings.master : 0) + '%';
       if (ui.setHapticsToggle) ui.setHapticsToggle.checked = audioSettings.haptics;
+      refreshAudioPills();
+      refreshCloudUI();
       if (ui.settingsModal) ui.settingsModal.classList.remove('hidden');
       playSfx('click');
+    }
+
+    $('#audMusicBtn')?.addEventListener('click', () => {
+      audioSettings.sound = true; soundOn = true; safeSet('elockman-orbit-sound', 'on');
+      audioSettings.music = audioSettings.music > 1 ? 0 : 70;
+      safeSet('elockman-orbit-vol-music', String(audioSettings.music));
+      applyAudioSettings(); refreshAudioPills(); playSfx('click');
+    });
+    $('#audSfxBtn')?.addEventListener('click', () => {
+      audioSettings.sound = true; soundOn = true; safeSet('elockman-orbit-sound', 'on');
+      audioSettings.sfx = audioSettings.sfx > 1 ? 0 : 80;
+      safeSet('elockman-orbit-vol-sfx', String(audioSettings.sfx));
+      applyAudioSettings(); refreshAudioPills(); if (audioSettings.sfx > 1) playSfx('click');
+    });
+    $('#audAmbBtn')?.addEventListener('click', () => {
+      audioSettings.sound = true; soundOn = true; safeSet('elockman-orbit-sound', 'on');
+      audioSettings.ambience = audioSettings.ambience > 1 ? 0 : 65;
+      safeSet('elockman-orbit-vol-ambience', String(audioSettings.ambience));
+      applyAudioSettings(); refreshAudioPills(); playSfx('click');
+    });
+
+    $('#orbitCloudGoogle')?.addEventListener('click', () => {
+      window.ElockmanCloud?.signInGoogle().then(refreshCloudUI).catch((e) => alert(e?.message || 'Giriş yapılamadı.'));
+    });
+    $('#orbitCloudApple')?.addEventListener('click', () => {
+      window.ElockmanCloud?.signInApple().then(refreshCloudUI).catch((e) => alert(e?.message || 'Giriş yapılamadı.'));
+    });
+    $('#orbitCloudSync')?.addEventListener('click', () => {
+      window.ElockmanCloud?.syncUp().then(() => refreshCloudUI());
+    });
+    $('#orbitCloudOut')?.addEventListener('click', () => {
+      window.ElockmanCloud?.signOut().then(refreshCloudUI);
+    });
+    $('#orbitCloudDel')?.addEventListener('click', () => {
+      if (confirm('Hesabınız ve bulut kaydınız kalıcı olarak silinsin mi?')) {
+        window.ElockmanCloud?.deleteAccount().then(refreshCloudUI);
+      }
+    });
+
+    if (window.ElockmanCloud) {
+      window.ElockmanCloud.init({
+        gameId: 'orbit-escape',
+        version: '1.1.0',
+        getState: () => ({
+          day: Number(safeGet('elockman-orbit-best', '0')),
+          bestScore: Number(safeGet('elockman-orbit-best', '0')),
+          ship: safeGet('elockman-orbit-ship', 'nova'),
+          audioSettings
+        }),
+        applyState: (d) => {
+          if (d && typeof d.bestScore === 'number') {
+            bestScore = Math.max(bestScore, d.bestScore);
+            safeSet('elockman-orbit-best', String(bestScore));
+          }
+          if (d && d.ship) safeSet('elockman-orbit-ship', d.ship);
+        },
+        onStatus: refreshCloudUI
+      });
     }
 
     function closeModal() {
@@ -2036,6 +2110,7 @@ function safeGet(key, fallback) {
 
 function safeSet(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Private browsing can disable storage. */ }
+  if (window.ElockmanCloud) window.ElockmanCloud.scheduleSync();
 }
 
 function seededRandom(seed) {

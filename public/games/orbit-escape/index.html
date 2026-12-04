@@ -163,15 +163,10 @@
         </div>
         <div class="settings-content">
           <section class="setting-group">
-            <div class="setting-row">
-              <div class="setting-label">
-                <strong>Genel Ses (Master)</strong>
-                <small>Tüm müzik, motor ve efektleri açar veya kapatır</small>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="setMasterToggle" checked>
-                <span class="slider round"></span>
-              </label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+              <button type="button" class="glass-pill-button" id="audMusicBtn" style="flex-direction:column;padding:8px 4px;border-radius:10px;justify-content:center"><b>🎵</b><span style="font-size:12px">Müzik</span></button>
+              <button type="button" class="glass-pill-button" id="audSfxBtn" style="flex-direction:column;padding:8px 4px;border-radius:10px;justify-content:center"><b>🔊</b><span style="font-size:12px">Efekt</span></button>
+              <button type="button" class="glass-pill-button" id="audAmbBtn" style="flex-direction:column;padding:8px 4px;border-radius:10px;justify-content:center"><b>🚀</b><span style="font-size:12px">Motor</span></button>
             </div>
             <div class="setting-row slider-row">
               <div class="setting-label">
@@ -179,30 +174,6 @@
                 <span class="vol-badge" id="setMasterVal">85%</span>
               </div>
               <input type="range" class="range-slider" min="0" max="100" value="85" id="setMasterRange">
-            </div>
-          </section>
-
-          <section class="setting-group">
-            <div class="setting-row slider-row">
-              <div class="setting-label">
-                <strong>🎵 Müzik & Sektör Teması</strong>
-                <span class="vol-badge" id="setMusicVal">70%</span>
-              </div>
-              <input type="range" class="range-slider" min="0" max="100" value="70" id="setMusicRange">
-            </div>
-            <div class="setting-row slider-row">
-              <div class="setting-label">
-                <strong>💥 Ses Efektleri (SFX)</strong>
-                <span class="vol-badge" id="setSfxVal">80%</span>
-              </div>
-              <input type="range" class="range-slider" min="0" max="100" value="80" id="setSfxRange">
-            </div>
-            <div class="setting-row slider-row">
-              <div class="setting-label">
-                <strong>🚀 Motor & Telsiz Ambiyansı</strong>
-                <span class="vol-badge" id="setAmbienceVal">65%</span>
-              </div>
-              <input type="range" class="range-slider" min="0" max="100" value="65" id="setAmbienceRange">
             </div>
           </section>
 
@@ -263,6 +234,22 @@
             </div>
           </section>
 
+          <section class="setting-group" id="cloudAccountCard">
+            <div class="howto-head" style="margin-bottom:8px">
+              <strong>☁️ Bulut Hesap &amp; Kayıt</strong>
+              <span class="legal-ver" id="orbitCloudStatus">Misafir</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px" id="orbitCloudActions">
+              <button type="button" class="glass-pill-button" id="orbitCloudGoogle" style="flex:1">Google ile Bağlan</button>
+              <button type="button" class="glass-pill-button" id="orbitCloudApple" style="flex:1">Apple ile Bağlan</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px" id="orbitCloudSignedActions" hidden>
+              <button type="button" class="glass-pill-button" id="orbitCloudSync" style="flex:1">Şimdi Eşitle</button>
+              <button type="button" class="glass-pill-button" id="orbitCloudOut">Çıkış Yap</button>
+              <button type="button" class="glass-pill-button" id="orbitCloudDel" style="color:#f87171">Hesabı Sil</button>
+            </div>
+          </section>
+
           <section class="setting-group legal-card" id="legalSupportCard">
             <div class="howto-head">
               <strong>📜 Gizlilik &amp; Destek</strong>
@@ -272,6 +259,7 @@
             <div class="legal-links">
               <a class="legal-link" href="https://elockmangames.com/privacy/orbit-escape/" target="_blank" rel="noopener noreferrer">🔒 Gizlilik Politikası ↗</a>
               <a class="legal-link" href="https://elockmangames.com/support.html" target="_blank" rel="noopener noreferrer">💬 Destek &amp; İletişim ↗</a>
+              <a class="legal-link" href="https://elockmangames.com/delete-account.html" target="_blank" rel="noopener noreferrer">🗑️ Veri Silme ↗</a>
             </div>
           </section>
 
@@ -304,6 +292,7 @@
     </div>
   </main>
   <script src="AdMobManager.js"></script>
+  <script src="cloud-save.js"></script>
   <script src="game.js" defer></script>
 </body>
 </html>
