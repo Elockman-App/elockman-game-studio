@@ -1,0 +1,31 @@
+APP NAME
+Orbit Escape
+
+SUBTITLE
+3B Uzay Kaçışı
+
+KEYWORDS
+arcade,asteroit,lazer,gemi,kalkan,enerji,skor,refleks,ucus,cevrimdisi,aksiyon,tek parmak
+
+PROMOTIONAL TEXT
+45 saniyelik turlarda tek parmakla uç. Asteroitlerden ve lazer kapılarından kaç, kalkanını ve enerjini yönet, kendi rekorunu geç.
+
+DESCRIPTION
+Orbit Escape, tek parmakla oynanan bir 3B uzay kaçışı oyunu. Her tur 45 saniye sürer. Asteroitlerden sıyrıl, lazer kapılarından kaç ve skorunu yükseltmek için uçuşa devam et.
+
+Uçuş boyunca kalkanını ve enerjini yönet. Farklı uzay gemileri arasından seçim yap ve bir sonraki turda kendi rekorunu geçmeye çalış.
+
+• 45 saniyelik arcade turları
+• Tek parmakla kontrol
+• Asteroitler ve lazer kapıları
+• Kalkan ve enerji yönetimi
+• Farklı uzay gemileri ve yüksek skor hedefi
+• Çevrimdışı oynanış
+
+Elockman Game Studio tarafından geliştirildi.
+
+SUPPORT URL
+https://elockmangames.com/support.html
+
+MARKETING URL
+https://elockmangames.com/games/orbit-escape/

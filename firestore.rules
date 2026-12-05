@@ -1,0 +1,181 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Firebase Project: elockman-studio-2026 (Elockman Game Studio)
+    // Supported Auth Providers: Anonymous, Google, Apple (Firebase Auth)
+    //
+    // Collection: users/{userId}/saves
+    // Document ID: gameId (must be one of:
+    //   'hipodrom-ahiri', 'ring-tycoon', 'orbit-escape',
+    //   'garaj-efsanesi', 'kulup-efsanesi')
+    // Fields:
+    //   - updatedAt: timestamp | int (required, >= 0 if int) - last save time
+    //   - payload: string (required, size <= 524288) - serialized save state (512 KB cap)
+    //   - version: int (optional, 0..1000000) - save schema version
+    //   - createdAt: timestamp | int (optional, immutable once set) - initial save time
+    //
+    // Collection: users/{userId}/profile
+    // Document ID: docId (string, 1..64 chars)
+    // Fields:
+    //   - updatedAt: timestamp | int (required, >= 0 if int) - last profile update
+    //   - createdAt: timestamp | int (optional, immutable once set) - profile creation time
+    //   - displayName: string (optional, 1..50 chars) - player display name
+    //   - avatarId: string (optional, 1..64 chars) - selected studio avatar ID
+    //   - stats: map (optional, max 32 keys) - aggregated player stats
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated (Anonymous, Google, Apple, etc.)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the user-scoped path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on document's uid field
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate optional string (if present, must be string and within length)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate that immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate timestamp or non-negative integer epoch
+    function isValidTimestampOrEpoch(val) {
+      return val is timestamp || (val is int && val >= 0);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate supported Elockman Game Studio game IDs
+    function isValidGameId(gameId) {
+      return gameId in [
+        'hipodrom-ahiri',
+        'ring-tycoon',
+        'orbit-escape',
+        'garaj-efsanesi',
+        'kulup-efsanesi'
+      ];
+    }
+
+    // Validate cloud save document schema, types, and 512 KB payload cap
+    function isValidSaveData(data) {
+      return hasRequiredFields(['updatedAt', 'payload']) &&
+        hasOnlyAllowedFields(['updatedAt', 'payload', 'version', 'createdAt']) &&
+        data.payload is string &&
+        data.payload.size() <= 524288 &&
+        isValidTimestampOrEpoch(data.updatedAt) &&
+        (!('version' in data) || (data.version is int && data.version >= 0 && data.version <= 1000000)) &&
+        (!('createdAt' in data) || isValidTimestampOrEpoch(data.createdAt));
+    }
+
+    // Validate optional future profile document schema and bounds
+    function isValidProfileData(data) {
+      return hasRequiredFields(['updatedAt']) &&
+        hasOnlyAllowedFields(['displayName', 'avatarId', 'stats', 'createdAt', 'updatedAt']) &&
+        isValidTimestampOrEpoch(data.updatedAt) &&
+        (!('createdAt' in data) || isValidTimestampOrEpoch(data.createdAt)) &&
+        isValidOptionalString('displayName', 1, 50) &&
+        isValidOptionalString('avatarId', 1, 64) &&
+        (!('stats' in data) || (data.stats is map && data.stats.size() <= 32));
+    }
+
+    // Ensure createdAt cannot be altered once set on a document
+    function createdAtImmutable() {
+      return !('createdAt' in resource.data) ||
+        (('createdAt' in request.resource.data) &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Allow owner to delete their root user document during self-service account deletion
+      allow read, create, update: if false;
+      allow delete: if isOwner(userId);
+
+      // Per-player cloud saves for the 5 Elockman Game Studio titles
+      match /saves/{gameId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidGameId(gameId) &&
+          isValidSaveData(request.resource.data);
+        allow update: if isOwner(userId) &&
+          isValidGameId(gameId) &&
+          isValidSaveData(request.resource.data) &&
+          createdAtImmutable();
+        allow delete: if isOwner(userId);
+      }
+
+      // Optional future player profile / stats documents (owner-only for now)
+      match /profile/{docId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          docId.size() > 0 &&
+          docId.size() <= 64 &&
+          isValidProfileData(request.resource.data);
+        allow update: if isOwner(userId) &&
+          docId.size() > 0 &&
+          docId.size() <= 64 &&
+          isValidProfileData(request.resource.data) &&
+          createdAtImmutable();
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ===============================================================
+    // Default Deny All
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

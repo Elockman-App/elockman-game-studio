@@ -1,0 +1,22 @@
+TITLE
+Kulüp Efsanesi: Futbol
+
+SHORT DESCRIPTION
+İlk 11’ini kur, taktiğini seç ve kulübünü lig ve kupa maçlarında yönet.
+
+FULL DESCRIPTION
+Kulüp Efsanesi’nde futbol kulübünün yönetimini devral. İlk 11’ini ve dizilişini belirle, maç gününde taktik kararlarını ver ve sezon boyunca kulübünün bütçesini yönet.
+
+İLK 11 VE MAÇ GÜNÜ
+Kadrodan sahaya çıkacak oyuncuları seç. Takımının dizilişini ve oyun planını belirle, ardından lig ve kupa maçlarında kulübünü yönet.
+
+TRANSFER VE ALTYAPI
+Kadro ihtiyaçlarına göre transfer yap. Altyapından genç yetenekler yetiştir ve takımının geleceğini planla.
+
+STADYUM, TESİSLER VE BÜTÇE
+Stadyumuna ve kulüp tesislerine yatırım yap. Sponsorluk kararlarını yönet, transfer ve tesis harcamalarını kulüp bütçenle dengele.
+
+LİG VE KUPALAR
+Lig ve kupa maçlarına hazırlan. Takımın için sezon boyunca hem sahada hem kulüp yönetiminde kararlar al.
+
+Kulüp Efsanesi çevrimdışı oynanabilir.

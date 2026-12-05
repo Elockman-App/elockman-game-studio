@@ -1,0 +1,19 @@
+TITLE
+Orbit Escape
+
+SHORT DESCRIPTION
+45 saniyelik 3B uzay kaçışı. Tek parmakla uç, engelleri aş, rekorunu geç.
+
+FULL DESCRIPTION
+Orbit Escape, tek parmakla oynanan bir 3B uzay kaçışı oyunu. Her tur 45 saniye sürer. Asteroitlerden sıyrıl, lazer kapılarından kaç ve skorunu yükseltmek için uçuşa devam et.
+
+Uçuş boyunca kalkanını ve enerjini yönet. Farklı uzay gemileri arasından seçim yap ve bir sonraki turda kendi rekorunu geçmeye çalış.
+
+• 45 saniyelik arcade turları
+• Tek parmakla kontrol
+• Asteroitler ve lazer kapıları
+• Kalkan ve enerji yönetimi
+• Farklı uzay gemileri ve yüksek skor hedefi
+• Çevrimdışı oynanış
+
+Elockman Game Studio tarafından geliştirildi.

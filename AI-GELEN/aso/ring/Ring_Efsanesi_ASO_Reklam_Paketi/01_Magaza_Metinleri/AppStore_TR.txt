@@ -1,0 +1,35 @@
+APP NAME
+Ring Efsanesi
+
+SUBTITLE
+Boks Salonu Menajerliği
+
+KEYWORDS
+boksör,antrenman,simülasyon,taktik,kemer,şampiyona,keşif,çevrimdışı,spor,dövüş
+
+PROMOTIONAL TEXT
+Boksör keşfet, salonunu geliştir ve şampiyona maçlarına hazırlan. Ringde taktiğini seç, köşeni ve şortunu özelleştir. Çevrimdışı oyna.
+
+DESCRIPTION
+Boks salonunun başına geç. Ring Efsanesi’nde boksör keşfet, antrenmanlarını planla ve hazırlığını taktiksel maç simülasyonunda sınamaya başla.
+
+BOKSÖR KEŞFET VE YETİŞTİR
+Salonun için yeni boksörler keşfet. Güç, hız ve dayanıklılık antrenmanlarını planla. Bir sonraki maça hazırlanırken kondisyonu takip et.
+
+SALONUNU GELİŞTİR
+Boks salonunun tesislerini geliştir ve boksörlerinin antrenman ortamını iyileştir.
+
+RİNGDE TAKTİĞİNİ SEÇ
+Boksörünün hazırlığını ringe taşı. Taktiksel maç simülasyonunda kararlarını ver, kemer ve şampiyona maçlarına çık.
+
+KÖŞENİ VE ŞORTUNU ÖZELLEŞTİR
+Köşeni hazırla ve boksörünün ring şortunu kendi tarzına göre özelleştir.
+
+ÇEVRİMDIŞI OYNA
+Salonunu yönetmeye ve boksörlerini yetiştirmeye internet bağlantısı olmadan devam et.
+
+SUPPORT URL
+https://elockmangames.com/support.html
+
+MARKETING URL
+https://elockmangames.com/games/ring-tycoon/

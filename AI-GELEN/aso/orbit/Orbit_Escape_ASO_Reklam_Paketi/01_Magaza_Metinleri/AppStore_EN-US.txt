@@ -1,0 +1,31 @@
+APP NAME
+Orbit Escape
+
+SUBTITLE
+3D Space Arcade
+
+KEYWORDS
+asteroid,laser,spaceship,shield,energy,score,reflex,flight,offline,action,one finger,dodge
+
+PROMOTIONAL TEXT
+Fly with one finger in 45-second runs. Dodge asteroids and laser gates, manage your shields and energy, and beat your best score.
+
+DESCRIPTION
+Orbit Escape is a one-finger 3D space arcade game. Each run lasts 45 seconds. Dodge asteroids and laser gates as you fly through space and build your score.
+
+Manage your shields and energy along the way. Choose from different spacecraft and take another run to beat your best score.
+
+• 45-second arcade runs
+• One-finger controls
+• Asteroids and laser gates
+• Shield and energy management
+• Different spacecraft and a high score to chase
+• Offline gameplay
+
+Developed by Elockman Game Studio.
+
+SUPPORT URL
+https://elockmangames.com/support.html
+
+MARKETING URL
+https://elockmangames.com/games/orbit-escape/

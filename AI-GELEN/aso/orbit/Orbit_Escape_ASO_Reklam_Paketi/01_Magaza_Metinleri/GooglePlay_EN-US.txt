@@ -1,0 +1,19 @@
+TITLE
+Orbit Escape
+
+SHORT DESCRIPTION
+A 45-second 3D space arcade. Fly with one finger, dodge hazards, beat your best.
+
+FULL DESCRIPTION
+Orbit Escape is a one-finger 3D space arcade game. Each run lasts 45 seconds. Dodge asteroids and laser gates as you fly through space and build your score.
+
+Manage your shields and energy along the way. Choose from different spacecraft and take another run to beat your best score.
+
+• 45-second arcade runs
+• One-finger controls
+• Asteroids and laser gates
+• Shield and energy management
+• Different spacecraft and a high score to chase
+• Offline gameplay
+
+Developed by Elockman Game Studio.

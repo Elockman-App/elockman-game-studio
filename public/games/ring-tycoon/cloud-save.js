@@ -179,13 +179,18 @@
     }
     const u = _auth.currentUser;
     if (!u) return true;
+    const userDoc = _db.collection('users').doc(u.uid);
+    const savesSnap = await userDoc.collection('saves').get();
+    await Promise.all(savesSnap.docs.map((d) => d.ref.delete()));
+    await userDoc.delete();
     try {
-      await docRef(u.uid).delete();
-    } catch (e) {}
-    try {
-      await _db.collection('users').doc(u.uid).delete();
-    } catch (e) {}
-    await u.delete();
+      await u.delete();
+    } catch (e) {
+      if (e && e.code === 'auth/requires-recent-login') {
+        throw new Error('Güvenlik gereği hesabınızı silmek için lütfen tekrar giriş yapın.');
+      }
+      throw e;
+    }
     _lastSyncAt = 0;
     try {
       await _auth.signInAnonymously();

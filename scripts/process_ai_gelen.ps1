@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$Root = "c:\Projeler\studio\elockman-game-studio\AI-GELEN"
 )
 

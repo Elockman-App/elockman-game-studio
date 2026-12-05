@@ -34,7 +34,7 @@
 </head>
 <body>
   <h1>Hipodrom Ahırı - Gizlilik Politikası (Privacy Policy)</h1>
-  <p>Son Güncelleme: 21 Kasım 2026 (Mağaza uyumluluğu ve KVKK metni güncellendi) · <a href="#en">English version below</a></p>
+  <p>Son Güncelleme: 5 Aralık 2026 (Bulut Kayıt, Hesap Silme ve KVKK metni güncellendi) · <a href="#en">English version below</a></p>
 
   <div class="info">
     <h2>&#127943; Aile Dostu Spor ve Ahır Simülasyonu (4+ / Herkes)</h2>
@@ -43,10 +43,13 @@
   </div>
 
   <div class="card">
-    <h2>1. Toplanan Veriler</h2>
-    <p>Hipodrom Ahırı oyunu, kullanıcıların kişisel bilgilerini (ad, soyad, e-posta, konum vb.) toplamaz,
-    saklamaz veya üçüncü taraflarla paylaşmaz. Oyun içi ilerlemeniz (atlarınız, kazandığınız yarışlar,
-    bakiyeniz vb.) yalnızca cihazınızın yerel depolama alanında (LocalStorage / IndexedDB) tutulur.</p>
+    <h2>1. Toplanan Veriler ve Bulut Kayıt</h2>
+    <p>Hipodrom Ahırı oyunu, doğrudan ad, soyad, konum veya ödeme kartı bilgisi toplamaz. Oyun içi ilerlemeniz (atlarınız,
+    kazandığınız yarışlar, bakiyeniz vb.) cihazınızın yerel depolama alanında (LocalStorage / IndexedDB) tutulur.
+    İsteğe bağlı Bulut Kayıt özelliğini kullandığınızda Firebase Authentication (Misafir, Google veya Apple ile Giriş) üzerinden
+    bir kullanıcı kimliği (UID) oluşturulur ve oyun kayıtlarınız Google Cloud Firestore üzerinde şifreli olarak saklanır.
+    Oyun içi Ayarlar &rarr; "Hesabı Sil" seçeneğinden veya <a href="https://elockmangames.com/delete-account.html">elockmangames.com/delete-account.html</a> adresinden
+    tüm bulut kayıtlarınızı ve hesabınızı kalıcı olarak silebilirsiniz.</p>
   </div>
 
   <div class="card">
@@ -101,7 +104,7 @@
     <h2>7. KVKK Aydınlatma Metni</h2>
     <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aşağıdaki bilgileri sunarız.</p>
     <p><strong>Veri sorumlusu:</strong> Erdem Lokman (Elockman Game Studio) · <a href="mailto:erdemlokman@gmail.com">erdemlokman@gmail.com</a></p>
-    <p><strong>İşlenen veriler:</strong> Oyun ilerlemeniz yalnızca cihazınızda tutulur; tarafımıza gönderilmez ve tarafımızca işlenmez.
+    <p><strong>İşlenen veriler:</strong> Oyun ilerlemeniz cihazınızda tutulur; isteğe bağlı Bulut Kayıt kullanıldığında Firebase Authentication kimliği (UID) ve oyun kayıt veriniz Google Cloud Firestore üzerinde saklanır.
     Mobil uygulamada reklam hizmeti veren Google AdMob; reklam kimliği, cihaz bilgileri (model, işletim sistemi sürümü),
     IP adresinden çıkarılan yaklaşık konum, reklam etkileşimleri ile uygulama performansı ve çökme bilgilerini işleyebilir.</p>
     <p><strong>İşleme amaçları:</strong> Uygulamanın ücretsiz sunulabilmesi için reklam göstermek ve ölçmek, sahtecilik ve kötüye kullanımı önlemek,
@@ -110,9 +113,9 @@
     KVKK madde 5/2-f (veri sorumlusunun meşru menfaati) ve kişiselleştirilmiş reklamlar için gerektiğinde madde 5/1 (açık rıza) kapsamında işlenir.</p>
     <p><strong>Aktarım:</strong> Reklam verileri, hizmet sağlayıcı Google tarafından yurt dışındaki sunucularda işlenir. Bu aktarım KVKK madde 9 çerçevesinde
     gerçekleşir. Verilerinizi başka hiçbir üçüncü kişiye aktarmıyor ve satmıyoruz.</p>
-    <p><strong>Saklama:</strong> Tarafımızca ayrıca saklanan bir kişisel veri yoktur. Google'ın sakladığı veriler Google'ın kendi politikalarına tabidir.
+    <p><strong>Saklama ve Silme:</strong> İsteğe bağlı Bulut Kayıt verileriniz siz hesabınızı silene kadar Google Cloud Firestore üzerinde saklanır. Google'ın reklam amaçlı sakladığı veriler Google'ın kendi politikalarına tabidir.
     Kişiselleştirilmiş reklamları cihazınızın Gizlilik / Reklam ayarlarından kapatabilir, reklam kimliğinizi sıfırlayabilir veya silebilirsiniz.
-    Oyundaki “Yeni oyun başlat” seçeneği veya uygulamayı kaldırmak, cihazınızdaki tüm oyun verisini siler.</p>
+    Oyundaki “Hesabı Sil” / “Yeni oyun” seçeneği, <a href="https://elockmangames.com/delete-account.html">Hesap Silme sayfası</a> veya uygulamayı kaldırmak tüm yerel ve bulut oyun verilerinizi siler.</p>
     <p><strong>Haklarınız (KVKK madde 11):</strong> Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amaca
     uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini,
     şartları oluştuğunda silinmesini veya yok edilmesini ve bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle
@@ -125,15 +128,18 @@
   <hr style="border-color:#2c3e60;margin:40px 0">
   <h1 id="en" lang="en">Hipodrom Ahırı - Privacy Policy</h1>
   <div lang="en">
-  <p>Last updated: 21 November 2026</p>
+  <p>Last updated: 5 December 2026</p>
   <div class="info">
     <h2>&#127943; Family-Friendly Horse Breeding &amp; Racing Simulator (Rated 4+ / Everyone)</h2>
     <p>Hipodrom Ahırı is a <strong>family-friendly (4+ / Everyone)</strong> horse breeding, stable management, training, and derby racing simulator.
     It contains no gambling mechanics. In-game currency is purely virtual, has no real-world value, and cannot be purchased or cashed out.</p>
   </div>
-  <div class="card"><h2>1. Data we collect</h2>
-    <p>Hipodrom Ahırı does not collect, store or share personal information (name, e-mail, location, etc.). Your game progress
-    (horses, races won, balance, etc.) is stored only in your device's local storage.</p></div>
+  <div class="card"><h2>1. Data we collect &amp; Cloud Save</h2>
+    <p>Hipodrom Ahırı does not collect names, precise location, or payment details. Your game progress
+    (horses, races won, balance, etc.) is stored in your device's local storage. If you opt into Cloud Save,
+    Firebase Authentication (Guest, Google, or Apple Sign-In) creates a user identifier (UID) and stores your save
+    data securely in Google Cloud Firestore. You can permanently delete your account and all cloud saves anytime via
+    in-game Settings &rarr; "Delete Account" or at <a href="https://elockmangames.com/delete-account.html">elockmangames.com/delete-account.html</a>.</p></div>
   <div class="card"><h2>1a. Advertising (Android &amp; iOS apps)</h2>
     <p>To stay free, the mobile app shows Google AdMob ads. Watching rewarded ads is always optional. AdMob may collect data such as the
     advertising ID, device and usage information to serve and measure ads and prevent fraud. Users in the EEA and UK are asked for consent when
@@ -156,8 +162,7 @@
   <div class="card"><h2>6. Contact</h2>
     <p>Questions or suggestions about this policy: <a href="mailto:erdemlokman@gmail.com">erdemlokman@gmail.com</a></p></div>
   <div class="card"><h2>7. Turkish data protection law (KVKK)</h2>
-    <p>Data controller: Erdem Lokman (Elockman Game Studio), <a href="mailto:erdemlokman@gmail.com">erdemlokman@gmail.com</a>. Game progress stays on your device and is
-    never sent to us. In the mobile app, Google AdMob may process the advertising ID, device information, approximate location derived from the IP address,
+    <p>Data controller: Erdem Lokman (Elockman Game Studio), <a href="mailto:erdemlokman@gmail.com">erdemlokman@gmail.com</a>. Game progress stays on your device unless you enable optional Cloud Save (stored in Google Cloud Firestore under your Firebase UID, deletable anytime in Settings or at <a href="https://elockmangames.com/delete-account.html">elockmangames.com/delete-account.html</a>). In the mobile app, Google AdMob may process the advertising ID, device information, approximate location derived from the IP address,
     ad interactions and crash/performance data to show and measure ads and prevent fraud. This data is processed by Google on servers outside Türkiye.
     Under Article 11 of Law No. 6698 you may ask whether your data is processed, request information, correction or deletion, and object to processing.
     Requests sent to the e-mail above are answered free of charge within 30 days.</p></div>

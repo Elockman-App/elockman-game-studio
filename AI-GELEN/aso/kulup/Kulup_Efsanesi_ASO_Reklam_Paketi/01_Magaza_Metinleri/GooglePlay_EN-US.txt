@@ -1,0 +1,22 @@
+TITLE
+Club Legend: Football Manager
+
+SHORT DESCRIPTION
+Set your lineup and tactics. Manage your soccer club in league and cup games.
+
+FULL DESCRIPTION
+Take charge of a soccer club in Club Legend: Football Manager. Choose your starting XI, set your formation, and make match-day decisions while managing the club’s budget.
+
+STARTING XI AND MATCH DAY
+Pick the players who take the field and choose how your team lines up. Set your tactics for league and cup matches.
+
+TRANSFERS AND YOUTH DEVELOPMENT
+Sign players to fill gaps in your squad. Develop young talent through the academy and plan for future seasons.
+
+STADIUM, FACILITIES, AND FINANCES
+Invest in your stadium and club facilities. Manage sponsorships and balance transfer and facility spending against your club’s budget.
+
+LEAGUE AND CUP MATCHES
+Prepare your squad for league and cup competition. Decide how to build the club and how to approach each match.
+
+Club Legend can be played offline.

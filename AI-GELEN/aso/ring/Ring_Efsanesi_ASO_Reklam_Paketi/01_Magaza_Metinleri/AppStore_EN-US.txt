@@ -1,0 +1,35 @@
+APP NAME
+Ring Tycoon
+
+SUBTITLE
+Boxing Gym Manager
+
+KEYWORDS
+boxer,training,simulation,tactics,championship,belt,scouting,offline,sports,fighter
+
+PROMOTIONAL TEXT
+Scout and train boxers, upgrade your gym, and make tactical calls in the ring. Customize your corner and trunks, then compete for title belts. Play offline.
+
+DESCRIPTION
+Take charge of your own boxing gym. In Ring Tycoon, scout fighters, plan their training, and put your preparation to the test in tactical bout simulations.
+
+SCOUT AND TRAIN BOXERS
+Find new fighters for your gym. Plan workouts for power, speed, and stamina, and keep an eye on each boxer’s conditioning as you prepare for the next bout.
+
+UPGRADE YOUR GYM
+Develop your boxing gym’s facilities and improve the space where your fighters train.
+
+MAKE TACTICAL CALLS IN THE RING
+Bring your preparation into the ring. Choose your tactics during simulated bouts and compete in title and championship matches.
+
+CUSTOMIZE YOUR CORNER AND TRUNKS
+Set up your corner and customize your boxer’s ring trunks to match your style.
+
+PLAY OFFLINE
+Manage your gym and develop your fighters without an internet connection.
+
+SUPPORT URL
+https://elockmangames.com/support.html
+
+MARKETING URL
+https://elockmangames.com/games/ring-tycoon/
