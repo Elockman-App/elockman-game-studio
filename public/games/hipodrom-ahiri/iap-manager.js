@@ -16,7 +16,7 @@
 
   // Public RevenueCat SDK keys (paste from RevenueCat -> Project Settings -> API Keys)
   const RC_KEYS = {
-    android: '', // e.g. 'goog_xxxxxxxxxxxxxxxxxxxxxxxx'
+    android: 'goog_RAXroqxBbsnCleYfVhExixiOYrf', // e.g. 'goog_xxxxxxxxxxxxxxxxxxxxxxxx'
     ios: ''      // e.g. 'appl_xxxxxxxxxxxxxxxxxxxxxxxx'
   };
 

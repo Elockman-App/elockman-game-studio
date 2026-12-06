@@ -13,11 +13,11 @@
   'use strict';
 
   const RC_KEYS = {
-    'hipodrom-ahiri': { android: '', ios: '' },
-    'ring-tycoon':    { android: '', ios: '' },
-    'orbit-escape':   { android: '', ios: '' },
-    'garaj-efsanesi': { android: '', ios: '' },
-    'kulup-efsanesi': { android: '', ios: '' }
+    'hipodrom-ahiri': { android: 'goog_RAXroqxBbsnCleYfVhExixiOYrf', ios: '' },
+    'ring-tycoon':    { android: 'goog_GyKWAYMjnjRbhbDLwnsjFmSZyPB', ios: '' },
+    'orbit-escape':   { android: 'goog_JDiNxEwgIvoXKjwYangySnnmjxN', ios: '' },
+    'garaj-efsanesi': { android: 'goog_MvJyctDVnPQRmTDAksPviwMaxCz', ios: '' },
+    'kulup-efsanesi': { android: 'goog_MDSJNfjtyPKnYooqAsPhnUsxagX', ios: '' }
   };
 
   let _gameId = 'hipodrom-ahiri';
