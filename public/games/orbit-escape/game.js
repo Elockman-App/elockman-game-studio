@@ -1395,6 +1395,22 @@ function boot() {
       if (st) st.textContent = cs.isAnonymous ? 'Misafir' : (cs.email || 'Bağlı');
       if (g1) g1.hidden = !cs.isAnonymous;
       if (g2) g2.hidden = cs.isAnonymous;
+      if (cs.uid && window.ElockmanIAP) window.ElockmanIAP.identify(cs.uid);
+    }
+
+    function refreshOrbitIapUI() {
+      const iap = window.ElockmanIAP;
+      if (!iap) return;
+      const noAds = iap.hasRemoveAds();
+      const badge = $('#orbitRemoveAdsBadge'), rmBtn = $('#orbitIapRemoveAds'), stBtn = $('#orbitIapStarter');
+      if (badge) badge.hidden = !noAds;
+      if (rmBtn) {
+        rmBtn.hidden = noAds;
+        rmBtn.textContent = '🚫 Reklamları Kaldır · ' + iap.getPrice(iap.PRODUCTS.REMOVE_ADS, '$2.99');
+      }
+      if (stBtn) {
+        stBtn.textContent = '⚡ Başlangıç Paketi (+500 Çekirdek) · ' + iap.getPrice(iap.PRODUCTS.STARTER_PACK, '$1.99');
+      }
     }
 
     function openModal() {
@@ -1404,6 +1420,7 @@ function boot() {
       if (ui.setHapticsToggle) ui.setHapticsToggle.checked = audioSettings.haptics;
       refreshAudioPills();
       refreshCloudUI();
+      refreshOrbitIapUI();
       if (ui.settingsModal) ui.settingsModal.classList.remove('hidden');
       playSfx('click');
     }
@@ -1465,6 +1482,46 @@ function boot() {
         onStatus: refreshCloudUI
       });
     }
+    if (window.ElockmanIAP) {
+      window.ElockmanIAP.init({
+        gameId: 'orbit-escape',
+        prefix: 'orbit',
+        onEntitlementChange: () => refreshOrbitIapUI()
+      });
+    }
+    $('#orbitIapRemoveAds')?.addEventListener('click', () => {
+      const iap = window.ElockmanIAP;
+      if (!iap) return;
+      iap.purchase(iap.PRODUCTS.REMOVE_ADS).then((res) => {
+        if (res.ok) { refreshOrbitIapUI(); showToast('REKLAMSIZ SÜRÜM AKTİF!'); }
+        else if (res.reason === 'web_unsupported' || res.reason === 'not_configured') showToast('Satın alma mobil mağazada yakında aktif olacak.');
+        else if (res.reason !== 'cancelled') showToast(res.message || 'Satın alma tamamlanamadı.');
+      });
+    });
+    $('#orbitIapStarter')?.addEventListener('click', () => {
+      const iap = window.ElockmanIAP;
+      if (!iap) return;
+      iap.purchase(iap.PRODUCTS.STARTER_PACK).then((res) => {
+        if (res.ok) {
+          state.tickets = (state.tickets || 0) + 500;
+          state.hearts = Math.max(state.hearts || 0, 3);
+          updateHud();
+          showToast('BAŞLANGIÇ PAKETİ: +500 ÇEKİRDEK!');
+        } else if (res.reason === 'web_unsupported' || res.reason === 'not_configured') showToast('Satın alma mobil mağazada yakında aktif olacak.');
+        else if (res.reason !== 'cancelled') showToast(res.message || 'Satın alma tamamlanamadı.');
+      });
+    });
+    $('#orbitIapRestore')?.addEventListener('click', () => {
+      const iap = window.ElockmanIAP;
+      if (!iap) return;
+      iap.restore().then((res) => {
+        if (res.ok) {
+          refreshOrbitIapUI();
+          showToast(res.removeAds ? 'Satın alımlar geri yüklendi!' : 'Geri yüklenecek satın alım bulunamadı.');
+        } else if (res.reason === 'web_unsupported' || res.reason === 'not_configured') showToast('Geri yükleme mobil uygulamada kullanılabilir.');
+        else showToast(res.message || 'Geri yükleme başarısız.');
+      });
+    });
 
     function closeModal() {
       if (ui.settingsModal) ui.settingsModal.classList.add('hidden');

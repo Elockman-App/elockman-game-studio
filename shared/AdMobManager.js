@@ -449,6 +449,7 @@
     }
 
     async function maybeInterstitial(runCount, opts) {
+      if (window.ElockmanIAP && window.ElockmanIAP.hasRemoveAds()) return false;
       const options = opts || {};
       const minRuns = Number(options.minRuns != null ? options.minRuns : config.interMinRuns);
       const every = Math.max(1, Number(options.every != null ? options.every : config.interEvery));

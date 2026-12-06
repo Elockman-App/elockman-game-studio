@@ -66,7 +66,7 @@
       listenersBound: false,
       consentOk: false,
       consentStatus: 'idle',
-      attStatus: 'unknown',
+      trackingStatus: 'unknown',
       npa: false,
       rwReady: false,
       inReady: false,
@@ -284,7 +284,7 @@
       if (state.initPromise) return state.initPromise;
 
       state.initPromise = (async function () {
-        const { isNative, plugin } = getEnv();
+        const { isNative, plugin, platform } = getEnv();
         if (!isNative || !plugin) {
           state.consentOk = !!config.simulateOnWeb;
           state.consentStatus = config.simulateOnWeb ? 'web-sim' : 'web-disabled';
@@ -298,25 +298,9 @@
         try {
           await plugin.initialize({
             initializeForTesting: !!config.test,
-            maxAdContentRating: 'General'
+            maxAdContentRating: config.maxAdContentRating || 'General'
           });
           bindListeners(plugin);
-
-          if (getEnv().platform === 'ios' && typeof plugin.requestTrackingAuthorization === 'function') {
-            try {
-              const attRes = await plugin.requestTrackingAuthorization();
-              let attStatus = attRes && attRes.status ? String(attRes.status) : '';
-              if (!attStatus && typeof plugin.trackingAuthorizationStatus === 'function') {
-                const statusRes = await plugin.trackingAuthorizationStatus();
-                attStatus = statusRes && statusRes.status ? String(statusRes.status) : '';
-              }
-              state.attStatus = attStatus || 'unknown';
-              state.npa = state.attStatus !== 'authorized';
-            } catch (attErr) {
-              state.attStatus = 'denied';
-              state.npa = true;
-            }
-          }
 
           try {
             let consentInfo = await plugin.requestConsentInfo();
@@ -333,7 +317,38 @@
             state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
           } catch (consentErr) {
             state.consentOk = false;
-            state.consentStatus = 'consent-error';
+            state.npa = true;
+            state.consentStatus = 'consent-error-npa';
+          }
+
+          if (platform === 'ios') {
+            try {
+              if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                const currentAtt = await plugin.trackingAuthorizationStatus();
+                if (currentAtt && currentAtt.status) {
+                  state.trackingStatus = String(currentAtt.status);
+                }
+              }
+              if (state.trackingStatus === 'notDetermined' || state.trackingStatus === 'unknown') {
+                if (typeof plugin.requestTrackingAuthorization === 'function') {
+                  const reqAtt = await plugin.requestTrackingAuthorization();
+                  if (reqAtt && reqAtt.status) {
+                    state.trackingStatus = String(reqAtt.status);
+                  } else if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                    const updatedAtt = await plugin.trackingAuthorizationStatus();
+                    if (updatedAtt && updatedAtt.status) {
+                      state.trackingStatus = String(updatedAtt.status);
+                    }
+                  }
+                }
+              }
+              if (state.trackingStatus !== 'authorized') {
+                state.npa = true;
+              }
+            } catch (attErr) {
+              state.trackingStatus = 'denied';
+              state.npa = true;
+            }
           }
 
           if (state.consentOk) {
@@ -341,6 +356,7 @@
           }
         } catch (err) {
           state.consentOk = false;
+          state.npa = true;
           state.consentStatus = 'err: ' + ((err && err.message) || err);
         }
 
@@ -433,6 +449,7 @@
     }
 
     async function maybeInterstitial(runCount, opts) {
+      if (window.ElockmanIAP && window.ElockmanIAP.hasRemoveAds()) return false;
       const options = opts || {};
       const minRuns = Number(options.minRuns != null ? options.minRuns : config.interMinRuns);
       const every = Math.max(1, Number(options.every != null ? options.every : config.interEvery));
@@ -494,7 +511,7 @@
           position: options.position || 'BOTTOM_CENTER',
           margin: Number(options.margin || 0),
           isTesting: options.isTesting != null ? !!options.isTesting : !!config.test,
-          npa: !!state.npa
+          npa: options.npa != null ? !!options.npa : !!state.npa
         });
         state.bannerVisible = true;
         emitState();
@@ -539,6 +556,18 @@
       if (!isNative || !plugin || typeof plugin.showPrivacyOptionsForm !== 'function') return false;
       try {
         await plugin.showPrivacyOptionsForm();
+        if (typeof plugin.requestConsentInfo === 'function') {
+          const consentInfo = await plugin.requestConsentInfo();
+          const ok = Boolean(
+            consentInfo &&
+              (consentInfo.canRequestAds === true ||
+                (consentInfo.canRequestAds !== false &&
+                  (consentInfo.status === 'OBTAINED' || consentInfo.status === 'NOT_REQUIRED')))
+          );
+          state.consentOk = ok;
+          state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
+          emitState();
+        }
         return true;
       } catch (e) {
         return false;
@@ -554,7 +583,7 @@
         initialized: state.initialized,
         consentOk: state.consentOk,
         consentStatus: state.consentStatus,
-        attStatus: state.attStatus,
+        trackingStatus: state.trackingStatus,
         npa: state.npa,
         rewardedReady: isNative ? state.rwReady : !!config.simulateOnWeb,
         interstitialReady: state.inReady,

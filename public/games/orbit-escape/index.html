@@ -250,6 +250,20 @@
             </div>
           </section>
 
+          <section class="setting-group" id="orbitShopCard">
+            <div class="howto-head">
+              <strong>🛒 Mağaza &amp; Destek</strong>
+              <span class="legal-ver" id="orbitRemoveAdsBadge" hidden>✓ Reklamsız</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="glass-pill-button" id="orbitIapRemoveAds" style="flex:1">🚫 Reklamları Kaldır · $2.99</button>
+              <button type="button" class="glass-pill-button" id="orbitIapStarter" style="flex:1">⚡ Başlangıç Paketi (+500 Çekirdek) · $1.99</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="button" class="glass-pill-button" id="orbitIapRestore" style="width:100%">↺ Satın Alımları Geri Yükle</button>
+            </div>
+          </section>
+
           <section class="setting-group legal-card" id="legalSupportCard">
             <div class="howto-head">
               <strong>📜 Gizlilik &amp; Destek</strong>
@@ -293,6 +307,7 @@
   </main>
   <script src="AdMobManager.js"></script>
   <script src="cloud-save.js"></script>
+  <script src="iap-manager.js"></script>
   <script src="game.js" defer></script>
 </body>
 </html>
