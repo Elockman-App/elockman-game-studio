@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-07T00:46:00Z",
+  "studioUrl": "https://elockmangames.com",
+  "playDevUrl": "https://play.google.com/store/apps/dev?id=6034929488947548242",
+  "games": [
+    {
+      "id": "hipodrom-ahiri",
+      "name": "Hipodrom Ahırı",
+      "nameEn": "Stable Master: Horse Racing",
+      "tagline": "At yetiştir, ahırını büyüt, derbi kazan!",
+      "taglineEn": "Breed thoroughbreds, manage your stable & win the derby!",
+      "icon": "https://elockmangames.com/assets/icons/hipodrom-ahiri.webp",
+      "androidUrl": "https://play.google.com/store/apps/details?id=com.hipodrom.ahiri",
+      "webUrl": "https://elockmangames.com/games/hipodrom-ahiri/",
+      "liveOnPlay": true
+    },
+    {
+      "id": "ring-tycoon",
+      "name": "Ring Efsanesi",
+      "nameEn": "Ring Legend: Boxing Tycoon",
+      "tagline": "Boks salonunu kur, şampiyon kemerini kazan!",
+      "taglineEn": "Build your boxing gym & claim the championship belt!",
+      "icon": "https://elockmangames.com/assets/icons/ring-tycoon.webp",
+      "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.ringtycoon",
+      "webUrl": "https://elockmangames.com/games/ring-tycoon/",
+      "liveOnPlay": false
+    },
+    {
+      "id": "orbit-escape",
+      "name": "Orbit Escape",
+      "nameEn": "Orbit Escape: Space Survival",
+      "tagline": "Asteroitlerden kaç, enerji çekirdeklerini topla!",
+      "taglineEn": "Dodge asteroids & survive deep-space sectors!",
+      "icon": "https://elockmangames.com/assets/icons/orbit-escape.webp",
+      "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.orbitescape",
+      "webUrl": "https://elockmangames.com/games/orbit-escape/",
+      "liveOnPlay": false
+    },
+    {
+      "id": "garaj-efsanesi",
+      "name": "Garaj Efsanesi",
+      "nameEn": "Garage Legend: Street Racing",
+      "tagline": "3B aracını modifiye et, drag yarışlarını kazan!",
+      "taglineEn": "Tune your 3D ride & dominate street drag races!",
+      "icon": "https://elockmangames.com/assets/icons/garaj-efsanesi.webp",
+      "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.garajefsanesi",
+      "webUrl": "https://elockmangames.com/games/garaj-efsanesi/",
+      "liveOnPlay": false
+    },
+    {
+      "id": "kulup-efsanesi",
+      "name": "Kulüp Efsanesi",
+      "nameEn": "Club Legend: Football Manager",
+      "tagline": "İlk 11'ini kur, taktiğini seç, kupaları topla!",
+      "taglineEn": "Set your XI, master tactics & lift the league trophy!",
+      "icon": "https://elockmangames.com/assets/icons/kulup-efsanesi.webp",
+      "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.kulupefsanesi",
+      "webUrl": "https://elockmangames.com/games/kulup-efsanesi/",
+      "liveOnPlay": false
+    }
+  ]
+}

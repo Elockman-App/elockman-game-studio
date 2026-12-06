@@ -1489,6 +1489,12 @@ function boot() {
         onEntitlementChange: () => refreshOrbitIapUI()
       });
     }
+    if (window.ElockmanGrowth) {
+      window.ElockmanGrowth.init({ gameId: 'orbit-escape', lang: 'tr' });
+    }
+    $('#orbitMoreGamesBtn')?.addEventListener('click', () => {
+      if (window.ElockmanGrowth) window.ElockmanGrowth.showMoreGames();
+    });
     $('#orbitIapRemoveAds')?.addEventListener('click', () => {
       const iap = window.ElockmanIAP;
       if (!iap) return;
