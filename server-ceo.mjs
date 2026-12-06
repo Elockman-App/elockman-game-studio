@@ -28,8 +28,8 @@ const SEND_REPORT_SCRIPT = path.join(STUDIO_DIR, 'send_daily_report.ps1');
 const TESTERS_CLI = 'C:\\Projeler\\services\\elockman-testers\\cli.mjs';
 
 const PORT = Number(process.env.CEO_PANEL_PORT || 19888);
-const HOST = process.env.CEO_PANEL_HOST || '0.0.0.0';
-const DEFAULT_PIN = '2026';
+const HOST = process.env.HOST || process.env.CEO_PANEL_HOST || '127.0.0.1';
+let ephemeralPin = null;
 
 let commandInProgress = false;
 
@@ -111,20 +111,25 @@ const GAME_CATALOG = [
 ];
 
 function getExpectedPin() {
-  if (process.env.CEO_PANEL_PIN && /^\d{4}$/.test(process.env.CEO_PANEL_PIN)) {
-    return process.env.CEO_PANEL_PIN;
+  const envPin = String(process.env.CEO_PIN || process.env.CEO_PANEL_PIN || '').trim();
+  if (envPin.length >= 4) {
+    return envPin;
   }
   try {
     if (fs.existsSync(PIN_CONFIG_PATH)) {
       const parsed = JSON.parse(fs.readFileSync(PIN_CONFIG_PATH, 'utf8'));
-      if (parsed && /^\d{4}$/.test(String(parsed.pin))) {
-        return String(parsed.pin);
+      if (parsed && String(parsed.pin || '').trim().length >= 4) {
+        return String(parsed.pin).trim();
       }
     }
   } catch (_) {
-    // Varsayılan PIN'e düş
+    // Config okunamadığında geçici rastgele PIN üret
   }
-  return DEFAULT_PIN;
+  if (!ephemeralPin) {
+    ephemeralPin = String(crypto.randomInt(100000, 1000000));
+    console.warn(`[UYARI] CEO_PIN ortam değişkeni ayarlı değil ve .ceo-pin.json bulunamadı. Bu oturum için rastgele PIN üretildi: ${ephemeralPin}`);
+  }
+  return ephemeralPin;
 }
 
 function isPinValid(req) {
@@ -578,12 +583,15 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
+  getExpectedPin();
   console.log('==========================================================');
   console.log(' [ELOCKMAN COO] CEO Mobil PWA & Köprü Sunucusu Başlatıldı');
   console.log('==========================================================');
-  console.log(` Yerel PC   : http://localhost:${PORT}/ceo-panel.html`);
-  for (const ip of getLanAddresses()) {
-    console.log(` Telefon Wi-Fi: http://${ip}:${PORT}/ceo-panel.html`);
+  console.log(` Bağlı Adres: http://${HOST}:${PORT}/ceo-panel.html`);
+  if (HOST === '0.0.0.0') {
+    for (const ip of getLanAddresses()) {
+      console.log(` Telefon Wi-Fi: http://${ip}:${PORT}/ceo-panel.html`);
+    }
   }
   console.log(' Çıkmak için Ctrl+C tuşlarına basın.');
 });

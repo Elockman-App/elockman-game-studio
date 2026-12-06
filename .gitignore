@@ -4,3 +4,9 @@ node_modules/
 RAPORLAR/OUTBOX/
 .ceo-pin.json
 email_config.json
+*.p8
+*.p12
+*.pem
+*.key
+.env*
+*service*account*.json

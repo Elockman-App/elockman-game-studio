@@ -66,6 +66,8 @@
       listenersBound: false,
       consentOk: false,
       consentStatus: 'idle',
+      trackingStatus: 'unknown',
+      npa: false,
       rwReady: false,
       inReady: false,
       busy: false,
@@ -198,7 +200,7 @@
       );
       if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
       try {
-        await plugin.prepareRewardVideoAd({ adId: adId, isTesting: !!config.test });
+        await plugin.prepareRewardVideoAd({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
         return true;
       } catch (e) {
         state.rwReady = false;
@@ -218,7 +220,7 @@
       );
       if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
       try {
-        await plugin.prepareInterstitial({ adId: adId, isTesting: !!config.test });
+        await plugin.prepareInterstitial({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
         return true;
       } catch (e) {
         state.inReady = false;
@@ -282,7 +284,7 @@
       if (state.initPromise) return state.initPromise;
 
       state.initPromise = (async function () {
-        const { isNative, plugin } = getEnv();
+        const { isNative, plugin, platform } = getEnv();
         if (!isNative || !plugin) {
           state.consentOk = !!config.simulateOnWeb;
           state.consentStatus = config.simulateOnWeb ? 'web-sim' : 'web-disabled';
@@ -294,7 +296,10 @@
         }
 
         try {
-          await plugin.initialize({ initializeForTesting: !!config.test });
+          await plugin.initialize({
+            initializeForTesting: !!config.test,
+            maxAdContentRating: config.maxAdContentRating || 'General'
+          });
           bindListeners(plugin);
 
           try {
@@ -311,8 +316,39 @@
             state.consentOk = ok;
             state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
           } catch (consentErr) {
-            state.consentOk = true;
-            state.consentStatus = 'consent-fallback';
+            state.consentOk = false;
+            state.npa = true;
+            state.consentStatus = 'consent-error-npa';
+          }
+
+          if (platform === 'ios') {
+            try {
+              if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                const currentAtt = await plugin.trackingAuthorizationStatus();
+                if (currentAtt && currentAtt.status) {
+                  state.trackingStatus = String(currentAtt.status);
+                }
+              }
+              if (state.trackingStatus === 'notDetermined' || state.trackingStatus === 'unknown') {
+                if (typeof plugin.requestTrackingAuthorization === 'function') {
+                  const reqAtt = await plugin.requestTrackingAuthorization();
+                  if (reqAtt && reqAtt.status) {
+                    state.trackingStatus = String(reqAtt.status);
+                  } else if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                    const updatedAtt = await plugin.trackingAuthorizationStatus();
+                    if (updatedAtt && updatedAtt.status) {
+                      state.trackingStatus = String(updatedAtt.status);
+                    }
+                  }
+                }
+              }
+              if (state.trackingStatus !== 'authorized') {
+                state.npa = true;
+              }
+            } catch (attErr) {
+              state.trackingStatus = 'denied';
+              state.npa = true;
+            }
           }
 
           if (state.consentOk) {
@@ -320,6 +356,7 @@
           }
         } catch (err) {
           state.consentOk = false;
+          state.npa = true;
           state.consentStatus = 'err: ' + ((err && err.message) || err);
         }
 
@@ -472,7 +509,8 @@
           adSize: options.adSize || 'ADAPTIVE_BANNER',
           position: options.position || 'BOTTOM_CENTER',
           margin: Number(options.margin || 0),
-          isTesting: options.isTesting != null ? !!options.isTesting : !!config.test
+          isTesting: options.isTesting != null ? !!options.isTesting : !!config.test,
+          npa: options.npa != null ? !!options.npa : !!state.npa
         });
         state.bannerVisible = true;
         emitState();
@@ -517,6 +555,18 @@
       if (!isNative || !plugin || typeof plugin.showPrivacyOptionsForm !== 'function') return false;
       try {
         await plugin.showPrivacyOptionsForm();
+        if (typeof plugin.requestConsentInfo === 'function') {
+          const consentInfo = await plugin.requestConsentInfo();
+          const ok = Boolean(
+            consentInfo &&
+              (consentInfo.canRequestAds === true ||
+                (consentInfo.canRequestAds !== false &&
+                  (consentInfo.status === 'OBTAINED' || consentInfo.status === 'NOT_REQUIRED')))
+          );
+          state.consentOk = ok;
+          state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
+          emitState();
+        }
         return true;
       } catch (e) {
         return false;
@@ -532,6 +582,8 @@
         initialized: state.initialized,
         consentOk: state.consentOk,
         consentStatus: state.consentStatus,
+        trackingStatus: state.trackingStatus,
+        npa: state.npa,
         rewardedReady: isNative ? state.rwReady : !!config.simulateOnWeb,
         interstitialReady: state.inReady,
         bannerVisible: state.bannerVisible,

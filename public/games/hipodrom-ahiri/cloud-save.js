@@ -85,7 +85,7 @@
         {
           payload,
           updatedAt: Date.now(),
-          version: String(_cfg.version || '1.0')
+          version: parseInt(_cfg.version, 10) || 1
         },
         { merge: true }
       );
@@ -161,7 +161,6 @@
   async function signInApple() {
     const prov = new root.firebase.auth.OAuthProvider('apple.com');
     prov.addScope('email');
-    prov.addScope('name');
     return signInWithProvider(prov);
   }
 
@@ -182,6 +181,10 @@
     const userDoc = _db.collection('users').doc(u.uid);
     const savesSnap = await userDoc.collection('saves').get();
     await Promise.all(savesSnap.docs.map((d) => d.ref.delete()));
+    try {
+      const profileSnap = await userDoc.collection('profile').get();
+      await Promise.all(profileSnap.docs.map((d) => d.ref.delete()));
+    } catch (e) {}
     await userDoc.delete();
     try {
       await u.delete();

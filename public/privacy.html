@@ -28,7 +28,7 @@
       <header class="legal-header">
         <span class="eyebrow">Gizlilik · KVKK · App Store &amp; Google Play</span>
         <h1>Gizlilik Politikası / Privacy Policy</h1>
-        <p>Son güncelleme / Last Updated: 21 Kasım 2026</p>
+        <p>Son güncelleme / Last Updated: 6 Aralık 2026 / December 6, 2026</p>
         <p>Bu bildirim, elockmangames.com web sitesi ve Elockman Game Studio tarafından yayınlanan tüm ticari mobil oyunlar için geçerlidir.</p>
       </header>
 
@@ -63,8 +63,13 @@
                 </tr>
                 <tr>
                   <td>Oyun İlerlemesi ve Bulut Kayıt (Save Data &amp; Cloud Sync)</td>
-                  <td>Kariyer ilerlemeniz, ses ayarlarınız ve transfer kodunuz cihazınızda yerel olarak (localStorage) saklanır. İsteğe bağlı Bulut Kayıt özelliğini kullandığınızda Firebase Authentication (Misafir / Google / Apple ile Giriş) üzerinden bir kullanıcı kimliği (UID) oluşturulur ve oyun kayıtlarınız Google Cloud Firestore üzerinde şifreli olarak senkronize edilir.</td>
-                  <td>Oyuncu Cihazı &amp; Cloud Firestore (İsteğe Bağlı)</td>
+                  <td>Kariyer ilerlemeniz, ses ayarlarınız ve transfer kodunuz cihazınızda yerel olarak (localStorage) saklanır. İsteğe bağlı Bulut Kayıt özelliğini kullandığınızda Firebase Authentication (Misafir / Google / Apple ile Giriş) üzerinden bir kullanıcı kimliği (UID) ve Google/Apple ile giriş seçildiyse ilgili sağlayıcının paylaştığı e-posta adresi / görünen ad işlenir; oyun kayıtlarınız Google Cloud Firestore üzerinde şifreli olarak senkronize edilir.</td>
+                  <td>Oyuncu Cihazı &amp; Google Firebase (Auth / Cloud Firestore — İsteğe Bağlı)</td>
+                </tr>
+                <tr>
+                  <td>Analitik ve Çökme Raporları (Analytics &amp; Crash Diagnostics)</td>
+                  <td>Uygulama kararlılığını artırmak, performans sorunlarını gidermek ve oynanış deneyimini iyileştirmek amacıyla takma adlı (pseudonymized) kullanım olayları, cihaz/işletim sistemi bilgileri ve çökme günlükleri işlenebilir.</td>
+                  <td>Google Firebase Analytics &amp; Firebase Crashlytics (Google LLC)</td>
                 </tr>
                 <tr>
                   <td>Web Erişim ve Destek İletişimi</td>
@@ -83,8 +88,17 @@
         </section>
 
         <section class="legal-section">
-          <h2>4. Çocukların Gizliliği &amp; Kullanıcı Hakları (Privacy &amp; Contact)</h2>
-          <p>Oyunlarımızda doğrudan ad, soyad veya adres talep edilmez; bulut kayıt için yalnızca isteğe bağlı anonim misafir oturumu veya Google/Apple ile Giriş kullanılır. Yerel ve bulut kayıt verileriniz ile hesabınızı oyun içi Ayarlar menüsündeki ("Hesabı Sil") seçeneğinden veya <a href="/delete-account.html">Hesap ve Veri Silme</a> sayfasından kalıcı olarak silebilirsiniz. KVKK 11. madde ve GDPR kapsamındaki tüm sorularınız için <a href="mailto:contact@elockmangames.com">contact@elockmangames.com</a> adresine yazabilirsiniz.</p>
+          <h2>4. KVKK Aydınlatma (6698 Sayılı Kanun — m. 5, 6, 9, 11) ve Saklama Süreleri</h2>
+          <ul>
+            <li><strong>Hukuki Sebepler (KVKK m. 5 &amp; m. 6):</strong> Kişisel verileriniz; kişiselleştirilmiş reklamlar ve iOS ATT / isteğe bağlı çerezler için <em>açık rıza</em> (m. 5/1), isteğe bağlı bulut kayıt ve hesap senkronizasyonu için <em>sözleşmenin kurulması veya ifası</em> (m. 5/2-c), Firebase Crashlytics çökme analizi, güvenlik ve temel performans ölçümü için <em>veri sorumlusunun meşru menfaati</em> (m. 5/2-f) ve yasal talepler için <em>hukuki yükümlülük</em> (m. 5/2-ç) hukuki sebeplerine dayanılarak işlenir. Özel nitelikli kişisel veri (KVKK m. 6) işlenmemektedir.</li>
+            <li><strong>Saklama Süreleri (Retention Periods):</strong> Yerel kayıtlar cihazınızdan uygulamayı veya tarayıcı verilerini silene kadar saklanır. İsteğe bağlı Firebase Authentication (UID / e-posta) ve Cloud Firestore kayıtları hesabınızı silene kadar tutulur ve silme talebinden itibaren en geç 30 gün içinde kalıcı olarak silinir. Firebase Crashlytics çökme günlükleri en fazla 90 gün, Firebase Analytics olay verileri en fazla 14 ay, destek e-postaları ise talebin sonuçlanmasından itibaren en fazla 1 yıl süreyle saklanır.</li>
+            <li><strong>Yurt Dışına Veri Aktarımı (KVKK m. 9):</strong> Bulut kayıt (Firebase Authentication &amp; Cloud Firestore), analitik ve çökme raporlaması (Firebase Analytics &amp; Crashlytics), reklam sunumu (Google AdMob) ve web barındırma (Render) hizmetlerinin altyapısı yurt dışında (ağırlıklı olarak ABD ve AB veri merkezlerinde) bulunan sağlayıcılar — <strong>Google LLC (Firebase / Google AdMob)</strong> ve <strong>Render Services, Inc.</strong> — tarafından sunulmaktadır. İlgili veriler KVKK m. 9 kapsamında standart sözleşme hükümleri, uygun güvenceler ve/veya açık rızanız doğrultusunda yurt dışına aktarılabilir.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Çocukların Gizliliği &amp; Kullanıcı Hakları (Privacy &amp; Contact)</h2>
+          <p>Oyunlarımızı oynamak için hesap açmak zorunlu değildir; isteğe bağlı bulut kayıt için anonim misafir oturumu veya Google/Apple ile Giriş (Firebase Authentication — UID ve sağlayıcının paylaştığı e-posta adresi) kullanılabilir. Hassas konum, rehber veya ödeme kartı bilgileri toplanmaz. Yerel ve bulut kayıt verileriniz ile hesabınızı oyun içi Ayarlar menüsündeki ("Hesabı Sil") seçeneğinden veya <a href="/delete-account.html">Hesap ve Veri Silme</a> sayfasından kalıcı olarak silebilirsiniz. KVKK 11. madde ve GDPR kapsamındaki erişim, düzeltme, silme ve itiraz talepleriniz için <a href="mailto:contact@elockmangames.com">contact@elockmangames.com</a> adresine yazabilirsiniz.</p>
         </section>
       </div>
     </div>

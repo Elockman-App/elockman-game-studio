@@ -66,6 +66,8 @@
       listenersBound: false,
       consentOk: false,
       consentStatus: 'idle',
+      attStatus: 'unknown',
+      npa: false,
       rwReady: false,
       inReady: false,
       busy: false,
@@ -198,7 +200,7 @@
       );
       if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
       try {
-        await plugin.prepareRewardVideoAd({ adId: adId, isTesting: !!config.test });
+        await plugin.prepareRewardVideoAd({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
         return true;
       } catch (e) {
         state.rwReady = false;
@@ -218,7 +220,7 @@
       );
       if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
       try {
-        await plugin.prepareInterstitial({ adId: adId, isTesting: !!config.test });
+        await plugin.prepareInterstitial({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
         return true;
       } catch (e) {
         state.inReady = false;
@@ -294,8 +296,27 @@
         }
 
         try {
-          await plugin.initialize({ initializeForTesting: !!config.test });
+          await plugin.initialize({
+            initializeForTesting: !!config.test,
+            maxAdContentRating: 'General'
+          });
           bindListeners(plugin);
+
+          if (getEnv().platform === 'ios' && typeof plugin.requestTrackingAuthorization === 'function') {
+            try {
+              const attRes = await plugin.requestTrackingAuthorization();
+              let attStatus = attRes && attRes.status ? String(attRes.status) : '';
+              if (!attStatus && typeof plugin.trackingAuthorizationStatus === 'function') {
+                const statusRes = await plugin.trackingAuthorizationStatus();
+                attStatus = statusRes && statusRes.status ? String(statusRes.status) : '';
+              }
+              state.attStatus = attStatus || 'unknown';
+              state.npa = state.attStatus !== 'authorized';
+            } catch (attErr) {
+              state.attStatus = 'denied';
+              state.npa = true;
+            }
+          }
 
           try {
             let consentInfo = await plugin.requestConsentInfo();
@@ -311,8 +332,8 @@
             state.consentOk = ok;
             state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
           } catch (consentErr) {
-            state.consentOk = true;
-            state.consentStatus = 'consent-fallback';
+            state.consentOk = false;
+            state.consentStatus = 'consent-error';
           }
 
           if (state.consentOk) {
@@ -472,7 +493,8 @@
           adSize: options.adSize || 'ADAPTIVE_BANNER',
           position: options.position || 'BOTTOM_CENTER',
           margin: Number(options.margin || 0),
-          isTesting: options.isTesting != null ? !!options.isTesting : !!config.test
+          isTesting: options.isTesting != null ? !!options.isTesting : !!config.test,
+          npa: !!state.npa
         });
         state.bannerVisible = true;
         emitState();
@@ -532,6 +554,8 @@
         initialized: state.initialized,
         consentOk: state.consentOk,
         consentStatus: state.consentStatus,
+        attStatus: state.attStatus,
+        npa: state.npa,
         rewardedReady: isNative ? state.rwReady : !!config.simulateOnWeb,
         interstitialReady: state.inReady,
         bannerVisible: state.bannerVisible,
