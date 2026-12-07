@@ -1,9 +1,657 @@
 /**
- * ==============================================================================
- * © 2026 ELOCKMAN GAME STUDIO. ALL RIGHTS RESERVED.
- * Developer ID: 6034929488947548242 | Product: Kulüp Efsanesi (com.elockman.kulupefsanesi)
- * Unauthorized reverse-engineering, decompilation or code duplication prohibited.
- * Hash: EGS-KE-6034929488947548242-2026-SECURE
- * ==============================================================================
+ * Elockman Game Studio — Ortak Hibrit AdMob & UMP Yonetim Katmani (Capacitor AdMob v7)
+ * Tum HTML5 / Capacitor oyunlari icin UMP onay akisi, Odullu Reklam (Rewarded),
+ * Seyrek Gecis Reklami (Interstitial), Opsiyonel Banner, ses kisici (Audio Duck/Mute)
+ * ve Web tarayici test simülasyonu saglar.
  */
-!function(t){const n=function(t){"use strict";const n={android:{rewarded:"ca-app-pub-3940256099942544/5224354917",interstitial:"ca-app-pub-3940256099942544/1033173712",banner:"ca-app-pub-3940256099942544/6300978111"},ios:{rewarded:"ca-app-pub-3940256099942544/1712485313",interstitial:"ca-app-pub-3940256099942544/4411468910",banner:"ca-app-pub-3940256099942544/2934735716"}};function e(){const t=new Date;return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}function i(t,n,e,i){const a="ios"===e?"ios":"android";return i?n[a]:t?"string"==typeof t?t:t[a]||t.android||t.ios||"":""}function a(a){const r={initialized:!1,initPromise:null,listenersBound:!1,consentOk:!1,consentStatus:"idle",trackingStatus:"unknown",npa:!1,rwReady:!1,inReady:!1,busy:!1,rwGot:!1,bannerVisible:!1,lastInterAt:0,closeResolver:null},o=Object.assign({gameKey:"studio",test:!1,dailyMax:6,interEvery:3,interMinRuns:3,interGapMs:18e4,simulateOnWeb:!0,webDelayMs:40,rewarded:null,interstitial:null,banner:null,onAudioMute:null,onStateChange:null,getDailyRecord:null,setDailyRecord:null},a||{}),s="elockman-admob-daily-"+o.gameKey;let u={date:e(),count:0};function c(){if("function"==typeof o.getDailyRecord)try{const t=o.getDailyRecord();if(t&&"object"==typeof t)return t}catch(t){}try{if(t&&t.localStorage){const n=t.localStorage.getItem(s);if(n){const t=JSON.parse(n);if(t&&"object"==typeof t)return t}}}catch(t){}return u}function d(){const t=e(),n=c();return n&&n.date===t?Math.max(0,Number(n.count||0)):0}function l(){const n=e(),i=c();(function(n){if(u=n,"function"==typeof o.setDailyRecord)try{o.setDailyRecord(n)}catch(t){}try{t&&t.localStorage&&t.localStorage.setItem(s,JSON.stringify(n))}catch(t){}})({date:n,count:i&&i.date===n?Number(i.count||0)+1:1}),p()}function f(){return Math.max(0,Number(o.dailyMax||0)-d())}function y(){return function(){const n=t&&t.Capacitor?t.Capacitor:null,e=n&&"function"==typeof n.getPlatform?n.getPlatform():"web",i=!(!n||!("function"==typeof n.isNativePlatform?n.isNativePlatform():"android"===e||"ios"===e)),a=n&&n.Plugins&&n.Plugins.AdMob?n.Plugins.AdMob:null;return{cap:n,platform:e,isNative:i&&!!a,plugin:a}}()}function p(){if("function"==typeof o.onStateChange)try{o.onStateChange(R())}catch(t){}}function w(t){if("function"==typeof o.onAudioMute)try{o.onAudioMute(!!t)}catch(t){}const{plugin:n,isNative:e}=y();if(e&&n&&"function"==typeof n.setApplicationMuted)try{Promise.resolve(n.setApplicationMuted({muted:!!t})).catch(function(){})}catch(t){}}function m(t){if(r.closeResolver){const n=r.closeResolver;r.closeResolver=null,n(t)}}async function g(){const{isNative:t,plugin:e,platform:a}=y();if(!t||!e||!r.consentOk)return!1;const s=i(o.rewarded,{android:n.android.rewarded,ios:n.ios.rewarded},a,!!o.test);if(!s||/KULUP_|REPLACE_|TODO/i.test(s))return!1;try{return await e.prepareRewardVideoAd({adId:s,isTesting:!!o.test,npa:!!r.npa}),!0}catch(t){return r.rwReady=!1,p(),!1}}async function b(){const{isNative:t,plugin:e,platform:a}=y();if(!t||!e||!r.consentOk)return!1;const s=i(o.interstitial,{android:n.android.interstitial,ios:n.ios.interstitial},a,!!o.test);if(!s||/KULUP_|REPLACE_|TODO/i.test(s))return!1;try{return await e.prepareInterstitial({adId:s,isTesting:!!o.test,npa:!!r.npa}),!0}catch(t){return r.inReady=!1,p(),!1}}function R(){const{isNative:t,platform:n}=y();return{gameKey:o.gameKey,platform:n,isNative:t,initialized:r.initialized,consentOk:r.consentOk,consentStatus:r.consentStatus,trackingStatus:r.trackingStatus,npa:r.npa,rewardedReady:t?r.rwReady:!!o.simulateOnWeb,interstitialReady:r.inReady,bannerVisible:r.bannerVisible,busy:r.busy,usedToday:d(),leftToday:f(),dailyMax:o.dailyMax}}return{config:o,init:async function(t){return t&&"object"==typeof t&&Object.assign(o,t),r.initPromise||(r.initPromise=async function(){const{isNative:t,plugin:n,platform:e}=y();if(!t||!n)return r.consentOk=!!o.simulateOnWeb,r.consentStatus=o.simulateOnWeb?"web-sim":"web-disabled",r.rwReady=!!o.simulateOnWeb,r.inReady=!1,r.initialized=!0,p(),R();try{await n.initialize({initializeForTesting:!!o.test,maxAdContentRating:o.maxAdContentRating||"General"}),function(t){if(!r.listenersBound&&t&&"function"==typeof t.addListener){r.listenersBound=!0;try{t.addListener("onRewardedVideoAdLoaded",function(){r.rwReady=!0,p()}),t.addListener("onRewardedVideoAdFailedToLoad",function(){r.rwReady=!1,p()}),t.addListener("onRewardedVideoAdReward",function(){r.rwGot=!0}),t.addListener("onRewardedVideoAdDismissed",function(){r.rwReady=!1,m("dismissed"),g()}),t.addListener("onRewardedVideoAdFailedToShow",function(){r.rwReady=!1,m("failed"),g()}),t.addListener("interstitialAdLoaded",function(){r.inReady=!0,p()}),t.addListener("interstitialAdFailedToLoad",function(){r.inReady=!1,p()}),t.addListener("interstitialAdDismissed",function(){r.inReady=!1,m("dismissed"),b()}),t.addListener("interstitialAdFailedToShow",function(){r.inReady=!1,m("failed"),b()})}catch(t){}}}(n);try{let t=await n.requestConsentInfo();t&&t.isConsentFormAvailable&&"REQUIRED"===t.status&&(t=await n.showConsentForm());const e=Boolean(t&&(!0===t.canRequestAds||!1!==t.canRequestAds&&("OBTAINED"===t.status||"NOT_REQUIRED"===t.status)));r.consentOk=e,r.consentStatus=e?"ok":String(t&&t.status||"no-consent")}catch(t){r.consentOk=!1,r.npa=!0,r.consentStatus="consent-error-npa"}if("ios"===e)try{if("function"==typeof n.trackingAuthorizationStatus){const t=await n.trackingAuthorizationStatus();t&&t.status&&(r.trackingStatus=String(t.status))}if(("notDetermined"===r.trackingStatus||"unknown"===r.trackingStatus)&&"function"==typeof n.requestTrackingAuthorization){const t=await n.requestTrackingAuthorization();if(t&&t.status)r.trackingStatus=String(t.status);else if("function"==typeof n.trackingAuthorizationStatus){const t=await n.trackingAuthorizationStatus();t&&t.status&&(r.trackingStatus=String(t.status))}}"authorized"!==r.trackingStatus&&(r.npa=!0)}catch(t){r.trackingStatus="denied",r.npa=!0}r.consentOk&&await Promise.all([g(),b()])}catch(t){r.consentOk=!1,r.npa=!0,r.consentStatus="err: "+(t&&t.message||t)}return r.initialized=!0,p(),R()}()),r.initPromise},canReward:function(){if(r.busy||f()<=0)return!1;const{isNative:t}=y();return t?r.consentOk&&r.rwReady:!!o.simulateOnWeb},adsLeftToday:f,getUsedToday:d,showRewarded:async function(t,n){if(r.busy||f()<=0)return"function"==typeof n&&n("limit_or_busy"),!1;const{isNative:e,plugin:i}=y();if(!e){if(!o.simulateOnWeb)return"function"==typeof n&&n("web_disabled"),!1;r.busy=!0,p(),w(!0);try{return o.webDelayMs>0&&await new Promise(function(t){setTimeout(t,o.webDelayMs)}),l(),"function"==typeof t&&t(),!0}finally{r.busy=!1,w(!1),p()}}if(!i||!r.consentOk||!r.rwReady)return"function"==typeof n&&n("not_ready"),!1;r.busy=!0,r.rwGot=!1,p(),w(!0);let a=null;try{const e=new Promise(function(t){r.closeResolver=t,a=setTimeout(function(){m("timeout")},12e4)});return await i.showRewardVideoAd(),await e,r.rwGot?(l(),"function"==typeof t&&t(),!0):("function"==typeof n&&n("dismissed_without_reward"),!1)}catch(t){return"function"==typeof n&&n(t),!1}finally{a&&clearTimeout(a),r.closeResolver=null,r.busy=!1,w(!1),p()}},maybeInterstitial:async function(t,n){if(window.ElockmanIAP&&window.ElockmanIAP.hasRemoveAds())return!1;const e=n||{},i=Number(null!=e.minRuns?e.minRuns:o.interMinRuns),a=Math.max(1,Number(null!=e.every?e.every:o.interEvery)),s=Number(null!=e.gapMs?e.gapMs:o.interGapMs),u=Number(t||0);if(u<i||u%a!==0)return!1;const c=Date.now();if(c-r.lastInterAt<s)return!1;if(r.busy)return!1;const{isNative:d,plugin:l}=y();if(!(d&&l&&r.consentOk&&r.inReady))return!1;r.busy=!0,r.lastInterAt=c,p(),w(!0);let f=null;try{const t=new Promise(function(t){r.closeResolver=t,f=setTimeout(function(){m("timeout")},9e4)});return await l.showInterstitial(),await t,!0}catch(t){return!1}finally{f&&clearTimeout(f),r.closeResolver=null,r.busy=!1,w(!1),p()}},prepareRewarded:g,prepareInterstitial:b,showBanner:async function(t){const e=t||{},{isNative:a,plugin:s,platform:u}=y();if(!a||!s||!r.consentOk)return!1;const c=i(e.adId||o.banner,{android:n.android.banner,ios:n.ios.banner},u,null!=e.isTesting?!!e.isTesting:!!o.test);if(!c)return!1;try{return await s.showBanner({adId:c,adSize:e.adSize||"ADAPTIVE_BANNER",position:e.position||"BOTTOM_CENTER",margin:Number(e.margin||0),isTesting:null!=e.isTesting?!!e.isTesting:!!o.test,npa:null!=e.npa?!!e.npa:!!r.npa}),r.bannerVisible=!0,p(),!0}catch(t){return!1}},hideBanner:async function(){const{isNative:t,plugin:n}=y();if(!t||!n||!r.bannerVisible)return!1;try{return"function"==typeof n.hideBanner&&await n.hideBanner(),r.bannerVisible=!1,p(),!0}catch(t){return!1}},removeBanner:async function(){const{isNative:t,plugin:n}=y();if(!t||!n)return!1;try{return"function"==typeof n.removeBanner&&await n.removeBanner(),r.bannerVisible=!1,p(),!0}catch(t){return!1}},showPrivacyOptions:async function(){const{isNative:t,plugin:n}=y();if(!t||!n||"function"!=typeof n.showPrivacyOptionsForm)return!1;try{if(await n.showPrivacyOptionsForm(),"function"==typeof n.requestConsentInfo){const t=await n.requestConsentInfo(),e=Boolean(t&&(!0===t.canRequestAds||!1!==t.canRequestAds&&("OBTAINED"===t.status||"NOT_REQUIRED"===t.status)));r.consentOk=e,r.consentStatus=e?"ok":String(t&&t.status||"no-consent"),p()}return!0}catch(t){return!1}},getStatus:R}}let r=null;return{TEST_IDS:n,create:a,init:function(t){return r=a(t),r.init()},getInstance:function(){return r||(r=a()),r},canReward:function(){return!!r&&r.canReward()},adsLeftToday:function(){return r?r.adsLeftToday():0},showRewarded:function(t,n){return r?r.showRewarded(t,n):Promise.resolve(!1)},maybeInterstitial:function(t,n){return r?r.maybeInterstitial(t,n):Promise.resolve(!1)},showBanner:function(t){return r?r.showBanner(t):Promise.resolve(!1)},hideBanner:function(){return r?r.hideBanner():Promise.resolve(!1)},removeBanner:function(){return r?r.removeBanner():Promise.resolve(!1)},showPrivacyOptions:function(){return r?r.showPrivacyOptions():Promise.resolve(!1)},getStatus:function(){return r?r.getStatus():null}}}(t);"object"==typeof module&&module.exports&&(module.exports=n),t&&(t.ElockmanAdMob=n)}("undefined"!=typeof window?window:globalThis);
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.ElockmanAdMob = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function (root) {
+  'use strict';
+
+  const TEST_IDS = {
+    android: {
+      rewarded: 'ca-app-pub-3940256099942544/5224354917',
+      interstitial: 'ca-app-pub-3940256099942544/1033173712',
+      banner: 'ca-app-pub-3940256099942544/6300978111'
+    },
+    ios: {
+      rewarded: 'ca-app-pub-3940256099942544/1712485313',
+      interstitial: 'ca-app-pub-3940256099942544/4411468910',
+      banner: 'ca-app-pub-3940256099942544/2934735716'
+    }
+  };
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function detectCapacitor() {
+    const cap = root && root.Capacitor ? root.Capacitor : null;
+    const platform = cap && typeof cap.getPlatform === 'function' ? cap.getPlatform() : 'web';
+    const isNative = !!(
+      cap &&
+      (typeof cap.isNativePlatform === 'function'
+        ? cap.isNativePlatform()
+        : platform === 'android' || platform === 'ios')
+    );
+    const plugin = cap && cap.Plugins && cap.Plugins.AdMob ? cap.Plugins.AdMob : null;
+    return { cap, platform, isNative: isNative && !!plugin, plugin };
+  }
+
+  function resolveUnit(unitConfig, fallbackTestUnit, platform, useTest) {
+    const plat = platform === 'ios' ? 'ios' : 'android';
+    if (useTest) {
+      return fallbackTestUnit[plat];
+    }
+    if (!unitConfig) return '';
+    if (typeof unitConfig === 'string') return unitConfig;
+    return unitConfig[plat] || unitConfig.android || unitConfig.ios || '';
+  }
+
+  function createManager(initialConfig) {
+    const state = {
+      initialized: false,
+      initPromise: null,
+      listenersBound: false,
+      consentOk: false,
+      consentStatus: 'idle',
+      trackingStatus: 'unknown',
+      npa: false,
+      rwReady: false,
+      inReady: false,
+      busy: false,
+      rwGot: false,
+      bannerVisible: false,
+      lastInterAt: 0,
+      closeResolver: null
+    };
+
+    const config = Object.assign(
+      {
+        gameKey: 'studio',
+        test: false,
+        dailyMax: 6,
+        interEvery: 3,
+        interMinRuns: 3,
+        interGapMs: 180000,
+        simulateOnWeb: true,
+        webDelayMs: 40,
+        rewarded: null,
+        interstitial: null,
+        banner: null,
+        onAudioMute: null,
+        onStateChange: null,
+        getDailyRecord: null,
+        setDailyRecord: null
+      },
+      initialConfig || {}
+    );
+
+    const storageKey = 'elockman-admob-daily-' + config.gameKey;
+    let memoryDailyRecord = { date: getTodayKey(), count: 0 };
+
+    function readDailyRecord() {
+      if (typeof config.getDailyRecord === 'function') {
+        try {
+          const rec = config.getDailyRecord();
+          if (rec && typeof rec === 'object') return rec;
+        } catch (e) {}
+      }
+      try {
+        if (root && root.localStorage) {
+          const raw = root.localStorage.getItem(storageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        }
+      } catch (e) {}
+      return memoryDailyRecord;
+    }
+
+    function writeDailyRecord(rec) {
+      memoryDailyRecord = rec;
+      if (typeof config.setDailyRecord === 'function') {
+        try {
+          config.setDailyRecord(rec);
+        } catch (e) {}
+      }
+      try {
+        if (root && root.localStorage) {
+          root.localStorage.setItem(storageKey, JSON.stringify(rec));
+        }
+      } catch (e) {}
+    }
+
+    function getUsedToday() {
+      const today = getTodayKey();
+      const rec = readDailyRecord();
+      if (!rec || rec.date !== today) {
+        return 0;
+      }
+      return Math.max(0, Number(rec.count || 0));
+    }
+
+    function incrementDaily() {
+      const today = getTodayKey();
+      const rec = readDailyRecord();
+      const nextCount = rec && rec.date === today ? Number(rec.count || 0) + 1 : 1;
+      writeDailyRecord({ date: today, count: nextCount });
+      emitState();
+    }
+
+    function adsLeftToday() {
+      return Math.max(0, Number(config.dailyMax || 0) - getUsedToday());
+    }
+
+    function getEnv() {
+      return detectCapacitor();
+    }
+
+    function emitState() {
+      if (typeof config.onStateChange === 'function') {
+        try {
+          config.onStateChange(getStatus());
+        } catch (e) {}
+      }
+    }
+
+    function notifyAudioMute(muted) {
+      if (typeof config.onAudioMute === 'function') {
+        try {
+          config.onAudioMute(!!muted);
+        } catch (e) {}
+      }
+      const { plugin, isNative } = getEnv();
+      if (isNative && plugin && typeof plugin.setApplicationMuted === 'function') {
+        try {
+          Promise.resolve(plugin.setApplicationMuted({ muted: !!muted })).catch(function () {});
+        } catch (e) {}
+      }
+    }
+
+    function resolvePendingAd(result) {
+      if (state.closeResolver) {
+        const fn = state.closeResolver;
+        state.closeResolver = null;
+        fn(result);
+      }
+    }
+
+    async function prepareRewarded() {
+      const { isNative, plugin, platform } = getEnv();
+      if (!isNative || !plugin || !state.consentOk) return false;
+      const adId = resolveUnit(
+        config.rewarded,
+        { android: TEST_IDS.android.rewarded, ios: TEST_IDS.ios.rewarded },
+        platform,
+        !!config.test
+      );
+      if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
+      try {
+        await plugin.prepareRewardVideoAd({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
+        return true;
+      } catch (e) {
+        state.rwReady = false;
+        emitState();
+        return false;
+      }
+    }
+
+    async function prepareInterstitial() {
+      const { isNative, plugin, platform } = getEnv();
+      if (!isNative || !plugin || !state.consentOk) return false;
+      const adId = resolveUnit(
+        config.interstitial,
+        { android: TEST_IDS.android.interstitial, ios: TEST_IDS.ios.interstitial },
+        platform,
+        !!config.test
+      );
+      if (!adId || /KULUP_|REPLACE_|TODO/i.test(adId)) return false;
+      try {
+        await plugin.prepareInterstitial({ adId: adId, isTesting: !!config.test, npa: !!state.npa });
+        return true;
+      } catch (e) {
+        state.inReady = false;
+        emitState();
+        return false;
+      }
+    }
+
+    function bindListeners(plugin) {
+      if (state.listenersBound || !plugin || typeof plugin.addListener !== 'function') return;
+      state.listenersBound = true;
+
+      try {
+        plugin.addListener('onRewardedVideoAdLoaded', function () {
+          state.rwReady = true;
+          emitState();
+        });
+        plugin.addListener('onRewardedVideoAdFailedToLoad', function () {
+          state.rwReady = false;
+          emitState();
+        });
+        plugin.addListener('onRewardedVideoAdReward', function () {
+          state.rwGot = true;
+        });
+        plugin.addListener('onRewardedVideoAdDismissed', function () {
+          state.rwReady = false;
+          resolvePendingAd('dismissed');
+          prepareRewarded();
+        });
+        plugin.addListener('onRewardedVideoAdFailedToShow', function () {
+          state.rwReady = false;
+          resolvePendingAd('failed');
+          prepareRewarded();
+        });
+
+        plugin.addListener('interstitialAdLoaded', function () {
+          state.inReady = true;
+          emitState();
+        });
+        plugin.addListener('interstitialAdFailedToLoad', function () {
+          state.inReady = false;
+          emitState();
+        });
+        plugin.addListener('interstitialAdDismissed', function () {
+          state.inReady = false;
+          resolvePendingAd('dismissed');
+          prepareInterstitial();
+        });
+        plugin.addListener('interstitialAdFailedToShow', function () {
+          state.inReady = false;
+          resolvePendingAd('failed');
+          prepareInterstitial();
+        });
+      } catch (e) {}
+    }
+
+    async function init(overrides) {
+      if (overrides && typeof overrides === 'object') {
+        Object.assign(config, overrides);
+      }
+      if (state.initPromise) return state.initPromise;
+
+      state.initPromise = (async function () {
+        const { isNative, plugin, platform } = getEnv();
+        if (!isNative || !plugin) {
+          state.consentOk = !!config.simulateOnWeb;
+          state.consentStatus = config.simulateOnWeb ? 'web-sim' : 'web-disabled';
+          state.rwReady = !!config.simulateOnWeb;
+          state.inReady = false;
+          state.initialized = true;
+          emitState();
+          return getStatus();
+        }
+
+        try {
+          await plugin.initialize({
+            initializeForTesting: !!config.test,
+            maxAdContentRating: config.maxAdContentRating || 'General'
+          });
+          bindListeners(plugin);
+
+          try {
+            let consentInfo = await plugin.requestConsentInfo();
+            if (consentInfo && consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED') {
+              consentInfo = await plugin.showConsentForm();
+            }
+            const ok = Boolean(
+              consentInfo &&
+                (consentInfo.canRequestAds === true ||
+                  (consentInfo.canRequestAds !== false &&
+                    (consentInfo.status === 'OBTAINED' || consentInfo.status === 'NOT_REQUIRED')))
+            );
+            state.consentOk = ok;
+            state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
+          } catch (consentErr) {
+            state.consentOk = false;
+            state.npa = true;
+            state.consentStatus = 'consent-error-npa';
+          }
+
+          if (platform === 'ios') {
+            try {
+              if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                const currentAtt = await plugin.trackingAuthorizationStatus();
+                if (currentAtt && currentAtt.status) {
+                  state.trackingStatus = String(currentAtt.status);
+                }
+              }
+              if (state.trackingStatus === 'notDetermined' || state.trackingStatus === 'unknown') {
+                if (typeof plugin.requestTrackingAuthorization === 'function') {
+                  const reqAtt = await plugin.requestTrackingAuthorization();
+                  if (reqAtt && reqAtt.status) {
+                    state.trackingStatus = String(reqAtt.status);
+                  } else if (typeof plugin.trackingAuthorizationStatus === 'function') {
+                    const updatedAtt = await plugin.trackingAuthorizationStatus();
+                    if (updatedAtt && updatedAtt.status) {
+                      state.trackingStatus = String(updatedAtt.status);
+                    }
+                  }
+                }
+              }
+              if (state.trackingStatus !== 'authorized') {
+                state.npa = true;
+              }
+            } catch (attErr) {
+              state.trackingStatus = 'denied';
+              state.npa = true;
+            }
+          }
+
+          if (state.consentOk) {
+            await Promise.all([prepareRewarded(), prepareInterstitial()]);
+          }
+        } catch (err) {
+          state.consentOk = false;
+          state.npa = true;
+          state.consentStatus = 'err: ' + ((err && err.message) || err);
+        }
+
+        state.initialized = true;
+        emitState();
+        return getStatus();
+      })();
+
+      return state.initPromise;
+    }
+
+    function canReward() {
+      if (state.busy || adsLeftToday() <= 0) return false;
+      const { isNative } = getEnv();
+      if (!isNative) {
+        return !!config.simulateOnWeb;
+      }
+      return state.consentOk && state.rwReady;
+    }
+
+    async function showRewarded(onReward, onFail) {
+      if (state.busy || adsLeftToday() <= 0) {
+        if (typeof onFail === 'function') onFail('limit_or_busy');
+        return false;
+      }
+
+      const { isNative, plugin } = getEnv();
+
+      if (!isNative) {
+        if (!config.simulateOnWeb) {
+          if (typeof onFail === 'function') onFail('web_disabled');
+          return false;
+        }
+        state.busy = true;
+        emitState();
+        notifyAudioMute(true);
+        try {
+          if (config.webDelayMs > 0) {
+            await new Promise(function (resolve) {
+              setTimeout(resolve, config.webDelayMs);
+            });
+          }
+          incrementDaily();
+          if (typeof onReward === 'function') onReward();
+          return true;
+        } finally {
+          state.busy = false;
+          notifyAudioMute(false);
+          emitState();
+        }
+      }
+
+      if (!plugin || !state.consentOk || !state.rwReady) {
+        if (typeof onFail === 'function') onFail('not_ready');
+        return false;
+      }
+
+      state.busy = true;
+      state.rwGot = false;
+      emitState();
+      notifyAudioMute(true);
+
+      let safetyTimer = null;
+      try {
+        const closePromise = new Promise(function (resolve) {
+          state.closeResolver = resolve;
+          safetyTimer = setTimeout(function () {
+            resolvePendingAd('timeout');
+          }, 120000);
+        });
+        await plugin.showRewardVideoAd();
+        await closePromise;
+        if (state.rwGot) {
+          incrementDaily();
+          if (typeof onReward === 'function') onReward();
+          return true;
+        }
+        if (typeof onFail === 'function') onFail('dismissed_without_reward');
+        return false;
+      } catch (err) {
+        if (typeof onFail === 'function') onFail(err);
+        return false;
+      } finally {
+        if (safetyTimer) clearTimeout(safetyTimer);
+        state.closeResolver = null;
+        state.busy = false;
+        notifyAudioMute(false);
+        emitState();
+      }
+    }
+
+    async function maybeInterstitial(runCount, opts) {
+      if (window.ElockmanIAP && window.ElockmanIAP.hasRemoveAds()) return false;
+      const options = opts || {};
+      const minRuns = Number(options.minRuns != null ? options.minRuns : config.interMinRuns);
+      const every = Math.max(1, Number(options.every != null ? options.every : config.interEvery));
+      const gapMs = Number(options.gapMs != null ? options.gapMs : config.interGapMs);
+      const count = Number(runCount || 0);
+
+      if (count < minRuns || count % every !== 0) return false;
+      const now = Date.now();
+      if (now - state.lastInterAt < gapMs) return false;
+      if (state.busy) return false;
+
+      const { isNative, plugin } = getEnv();
+      if (!isNative || !plugin || !state.consentOk || !state.inReady) {
+        return false;
+      }
+
+      state.busy = true;
+      state.lastInterAt = now;
+      emitState();
+      notifyAudioMute(true);
+
+      let safetyTimer = null;
+      try {
+        const closePromise = new Promise(function (resolve) {
+          state.closeResolver = resolve;
+          safetyTimer = setTimeout(function () {
+            resolvePendingAd('timeout');
+          }, 90000);
+        });
+        await plugin.showInterstitial();
+        await closePromise;
+        return true;
+      } catch (err) {
+        return false;
+      } finally {
+        if (safetyTimer) clearTimeout(safetyTimer);
+        state.closeResolver = null;
+        state.busy = false;
+        notifyAudioMute(false);
+        emitState();
+      }
+    }
+
+    async function showBanner(opts) {
+      const options = opts || {};
+      const { isNative, plugin, platform } = getEnv();
+      if (!isNative || !plugin || !state.consentOk) return false;
+      const adId = resolveUnit(
+        options.adId || config.banner,
+        { android: TEST_IDS.android.banner, ios: TEST_IDS.ios.banner },
+        platform,
+        options.isTesting != null ? !!options.isTesting : !!config.test
+      );
+      if (!adId) return false;
+      try {
+        await plugin.showBanner({
+          adId: adId,
+          adSize: options.adSize || 'ADAPTIVE_BANNER',
+          position: options.position || 'BOTTOM_CENTER',
+          margin: Number(options.margin || 0),
+          isTesting: options.isTesting != null ? !!options.isTesting : !!config.test,
+          npa: options.npa != null ? !!options.npa : !!state.npa
+        });
+        state.bannerVisible = true;
+        emitState();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function hideBanner() {
+      const { isNative, plugin } = getEnv();
+      if (!isNative || !plugin || !state.bannerVisible) return false;
+      try {
+        if (typeof plugin.hideBanner === 'function') {
+          await plugin.hideBanner();
+        }
+        state.bannerVisible = false;
+        emitState();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function removeBanner() {
+      const { isNative, plugin } = getEnv();
+      if (!isNative || !plugin) return false;
+      try {
+        if (typeof plugin.removeBanner === 'function') {
+          await plugin.removeBanner();
+        }
+        state.bannerVisible = false;
+        emitState();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function showPrivacyOptions() {
+      const { isNative, plugin } = getEnv();
+      if (!isNative || !plugin || typeof plugin.showPrivacyOptionsForm !== 'function') return false;
+      try {
+        await plugin.showPrivacyOptionsForm();
+        if (typeof plugin.requestConsentInfo === 'function') {
+          const consentInfo = await plugin.requestConsentInfo();
+          const ok = Boolean(
+            consentInfo &&
+              (consentInfo.canRequestAds === true ||
+                (consentInfo.canRequestAds !== false &&
+                  (consentInfo.status === 'OBTAINED' || consentInfo.status === 'NOT_REQUIRED')))
+          );
+          state.consentOk = ok;
+          state.consentStatus = ok ? 'ok' : String((consentInfo && consentInfo.status) || 'no-consent');
+          emitState();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getStatus() {
+      const { isNative, platform } = getEnv();
+      return {
+        gameKey: config.gameKey,
+        platform: platform,
+        isNative: isNative,
+        initialized: state.initialized,
+        consentOk: state.consentOk,
+        consentStatus: state.consentStatus,
+        trackingStatus: state.trackingStatus,
+        npa: state.npa,
+        rewardedReady: isNative ? state.rwReady : !!config.simulateOnWeb,
+        interstitialReady: state.inReady,
+        bannerVisible: state.bannerVisible,
+        busy: state.busy,
+        usedToday: getUsedToday(),
+        leftToday: adsLeftToday(),
+        dailyMax: config.dailyMax
+      };
+    }
+
+    return {
+      config: config,
+      init: init,
+      canReward: canReward,
+      adsLeftToday: adsLeftToday,
+      getUsedToday: getUsedToday,
+      showRewarded: showRewarded,
+      maybeInterstitial: maybeInterstitial,
+      prepareRewarded: prepareRewarded,
+      prepareInterstitial: prepareInterstitial,
+      showBanner: showBanner,
+      hideBanner: hideBanner,
+      removeBanner: removeBanner,
+      showPrivacyOptions: showPrivacyOptions,
+      getStatus: getStatus
+    };
+  }
+
+  let defaultInstance = null;
+
+  return {
+    TEST_IDS: TEST_IDS,
+    create: createManager,
+    init: function (opts) {
+      defaultInstance = createManager(opts);
+      return defaultInstance.init();
+    },
+    getInstance: function () {
+      if (!defaultInstance) defaultInstance = createManager();
+      return defaultInstance;
+    },
+    canReward: function () {
+      return defaultInstance ? defaultInstance.canReward() : false;
+    },
+    adsLeftToday: function () {
+      return defaultInstance ? defaultInstance.adsLeftToday() : 0;
+    },
+    showRewarded: function (onReward, onFail) {
+      return defaultInstance ? defaultInstance.showRewarded(onReward, onFail) : Promise.resolve(false);
+    },
+    maybeInterstitial: function (runCount, opts) {
+      return defaultInstance ? defaultInstance.maybeInterstitial(runCount, opts) : Promise.resolve(false);
+    },
+    showBanner: function (opts) {
+      return defaultInstance ? defaultInstance.showBanner(opts) : Promise.resolve(false);
+    },
+    hideBanner: function () {
+      return defaultInstance ? defaultInstance.hideBanner() : Promise.resolve(false);
+    },
+    removeBanner: function () {
+      return defaultInstance ? defaultInstance.removeBanner() : Promise.resolve(false);
+    },
+    showPrivacyOptions: function () {
+      return defaultInstance ? defaultInstance.showPrivacyOptions() : Promise.resolve(false);
+    },
+    getStatus: function () {
+      return defaultInstance ? defaultInstance.getStatus() : null;
+    }
+  };
+});

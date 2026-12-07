@@ -18,9 +18,9 @@
 
   const SDK_VER = '11.1.0';
   const SDK_URLS = [
-    `https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-app-compat.js`,
-    `https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-auth-compat.js`,
-    `https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-firestore-compat.js`
+    'vendor/firebase/firebase-app-compat.js',
+    'vendor/firebase/firebase-auth-compat.js',
+    'vendor/firebase/firebase-firestore-compat.js'
   ];
 
   let _cfg = null;

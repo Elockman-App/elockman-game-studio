@@ -140,6 +140,14 @@
     }
   }
 
+  function isIos() {
+    try {
+      return !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios');
+    } catch (e) {
+      return false;
+    }
+  }
+
   function withUtm(url, source, campaign) {
     if (!url) return url;
     try {
@@ -174,6 +182,7 @@
   }
 
   async function refreshCatalog() {
+    if (isIos()) return;
     try {
       const res = await fetch(PROMO_URL, { cache: 'no-cache' });
       if (!res.ok) return;
@@ -220,6 +229,7 @@
     const isTr = _lang === 'tr';
     const others = _catalog.filter((g) => g.id !== _gameId);
     const native = isNative();
+    const ios = isIos();
 
     const modal = document.createElement('div');
     modal.id = 'elockman-promo-modal';
@@ -232,8 +242,9 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           ${others.map((g) => {
-            const target = withUtm(native ? g.androidUrl : (g.liveOnPlay ? g.androidUrl : g.webUrl), _gameId, 'cross_promo');
-            const cta = g.liveOnPlay ? (isTr ? 'Play\'de İndir' : 'Get on Play') : (isTr ? 'İncele / Oyna' : 'Explore / Play');
+            const rawUrl = ios ? (g.iosUrl || g.webUrl) : (native ? g.androidUrl : (g.liveOnPlay ? g.androidUrl : g.webUrl));
+            const target = withUtm(rawUrl, _gameId, 'cross_promo');
+            const cta = ios ? (isTr ? 'İncele' : 'Learn More') : (g.liveOnPlay ? (isTr ? 'Play\'de İndir' : 'Get on Play') : (isTr ? 'İncele / Oyna' : 'Explore / Play'));
             return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);">
               <div style="min-width:0;">
                 <div style="font-weight:800;font-size:14px;color:#fff;">${isTr ? g.name : (g.nameEn || g.name)}</div>
