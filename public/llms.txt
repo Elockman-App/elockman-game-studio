@@ -2,6 +2,8 @@
 
 > Independent mobile game studio based in Ankara, Türkiye, founded by Erdem Lokman. Building polished, offline-friendly arcade, racing, sports management, and tycoon games for Android, iOS, and Web.
 
+- Full Machine-Readable Portfolio Guide: https://elockmangames.com/llms-full.txt
+
 ## Official Links
 - Website: https://elockmangames.com/
 - Google Play Developer: https://play.google.com/store/apps/dev?id=6034929488947548242

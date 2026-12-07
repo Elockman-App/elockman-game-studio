@@ -1,4 +1,42 @@
 User-agent: *
 Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+Disallow: /assets/ceo-snapshot.json
+
+User-agent: GPTBot
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /ceo-panel.html
+Disallow: /ezgi/
 
 Sitemap: https://elockmangames.com/sitemap.xml

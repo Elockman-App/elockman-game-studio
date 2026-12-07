@@ -1,0 +1,91 @@
+# Elockman Game Studio — Full Portfolio Reference (`llms-full.txt`)
+
+> Elockman Game Studio is an independent mobile and web game development studio based in Ankara, Türkiye, founded by Erdem Lokman. The studio builds lightweight, 100% offline-playable sports management, simulation, tycoon, and arcade games for Android, iOS, and modern web browsers using HTML5/Canvas and Capacitor. All five studio titles use strictly virtual in-game currency with zero real-money gambling or wagering mechanics, and support optional Firebase cloud save with full one-tap account and data deletion.
+
+- Studio Website: https://elockmangames.com/
+- Google Play Developer Page: https://play.google.com/store/apps/dev?id=6034929488947548242
+- Support & FAQ: https://elockmangames.com/support.html
+- Closed Testing Hub: https://elockmangames.com/test-hub.html
+- Privacy Policy: https://elockmangames.com/privacy.html
+- Account Deletion: https://elockmangames.com/delete-account.html
+- Contact: contact@elockmangames.com
+
+---
+
+## 1. Hipodrom Ahırı: At Yarışı (Horse Racing & Stable Manager)
+
+Hipodrom Ahırı is an offline-capable horse racing simulation and stable tycoon game where players build a racing stable from scratch, recruit or breed champion thoroughbreds, hire skilled jockeys, upgrade stable/track/vet/feed facilities, and control real-time race pacing (sprint, save stamina, whip timing) across turf and dirt tracks up to the final 400m photo finish. The game is free to download and uses purely virtual in-game coins with no real-money wagering, plus optional rewarded video ads and optional cloud save synchronization.
+
+- **Genre:** Sports Simulation / Horse Racing Tycoon
+- **Release Status:** Live on Google Play Production (`com.hipodrom.ahiri`); iOS version in App Store Review
+- **Platforms:** Android, iOS (upcoming), Web Browser
+- **Languages Supported:** Turkish (TR), English (EN), German (DE), Japanese (JP), French (FR)
+- **Offline Playability:** 100% offline core gameplay (internet required only for optional rewarded ads or cloud sync)
+- **Monetization:** Free-to-play, optional rewarded ads, optional Remove Ads / Starter Pack (no pay-to-win, no real-money gambling)
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.hipodrom.ahiri
+- **Web Demo URL:** https://elockmangames.com/games/hipodrom-ahiri/
+- **Privacy URL:** https://elockmangames.com/privacy/hipodrom-ahiri/
+
+---
+
+## 2. Ring Efsanesi (Ring Tycoon: Boxing Manager)
+
+Ring Efsanesi (English title: Ring Tycoon) is a boxing gym tycoon and tactical fighter management game. Players open and upgrade a training gym, scout amateur boxers, balance conditioning, sparring, and fight strategy across weight divisions, book championship bouts, and guide fighters toward the title belt. Designed for fast mobile sessions, Ring Tycoon plays smoothly offline and supports instant browser play without downloads alongside native Android and iOS builds.
+
+- **Genre:** Sports Management / Boxing Tycoon
+- **Release Status:** Google Play Closed Testing (`com.elockman.ringtycoon`); iOS build queued
+- **Platforms:** Android (Closed Beta), iOS (upcoming), Web Browser
+- **Languages Supported:** Turkish (TR), English (EN)
+- **Offline Playability:** 100% offline core gameplay
+- **Monetization:** Free-to-play with optional rewarded ads and optional ad removal
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.elockman.ringtycoon
+- **Web Demo URL:** https://elockmangames.com/games/ring-tycoon/
+- **Privacy URL:** https://elockmangames.com/privacy/ring-tycoon/
+
+---
+
+## 3. Orbit Escape
+
+Orbit Escape is a one-tap vertical space survival arcade runner set in deep orbit. Players tap to launch between shifting planetary gravity wells, dodge orbital debris and asteroid fields, chain precision gravity slingshots, and collect energy cores to unlock ships while chasing higher survival distances and combo scores. Built for instant 60 FPS portrait-mode reflex gameplay on phones and browsers, Orbit Escape requires no internet connection for core runs.
+
+- **Genre:** Action Arcade / One-Tap Space Runner
+- **Release Status:** Google Play Closed Testing (`com.elockman.orbitescape`); iOS build queued
+- **Platforms:** Android (Closed Beta), iOS (upcoming), Web Browser
+- **Languages Supported:** Turkish (TR), English (EN)
+- **Offline Playability:** 100% offline core gameplay
+- **Monetization:** Free-to-play with optional rewarded continue ads
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.elockman.orbitescape
+- **Web Demo URL:** https://elockmangames.com/games/orbit-escape/
+- **Privacy URL:** https://elockmangames.com/privacy/orbit-escape/
+
+---
+
+## 4. Garaj Efsanesi (Garage Legend)
+
+Garaj Efsanesi (English title: Garage Legend) is a car restoration, mechanical tuning, and drag racing simulation game. Players purchase dusty barn-find classics, diagnose and repair parts, tune engines, turbos, suspension, and gear ratios, apply custom paint and visual upgrades, and prove their builds on street and track drag strips to grow an automotive garage empire. Runs 100% offline on mobile and directly in desktop/mobile web browsers.
+
+- **Genre:** Vehicle Simulation / Car Mechanic & Drag Racing Tycoon
+- **Release Status:** Google Play Closed Testing (`com.elockman.garajefsanesi`); iOS build queued
+- **Platforms:** Android (Closed Beta), iOS (upcoming), Web Browser
+- **Languages Supported:** Turkish (TR), English (EN)
+- **Offline Playability:** 100% offline core gameplay
+- **Monetization:** Free-to-play with optional rewarded ads
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.elockman.garajefsanesi
+- **Web Demo URL:** https://elockmangames.com/games/garaj-efsanesi/
+- **Privacy URL:** https://elockmangames.com/privacy/garaj-efsanesi/
+
+---
+
+## 5. Kulüp Efsanesi (Club Legend)
+
+Kulüp Efsanesi (English title: Club Legend) is a football (soccer) club management and stadium tycoon game. Players take charge of an aspiring club, manage squad tactics, formations, youth academy prospects, player transfers, match-day decisions (including tense 89th-minute set-piece choices), sponsor deals, and stadium expansions to rise through divisions toward the championship trophy. Fully playable offline with optional cloud save.
+
+- **Genre:** Sports Management / Football Club Tycoon
+- **Release Status:** Google Play Closed Testing (`com.elockman.kulupefsanesi`); iOS build queued
+- **Platforms:** Android (Closed Beta), iOS (upcoming), Web Browser
+- **Languages Supported:** Turkish (TR), English (EN)
+- **Offline Playability:** 100% offline core gameplay
+- **Monetization:** Free-to-play with optional rewarded ads
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.elockman.kulupefsanesi
+- **Web Demo URL:** https://elockmangames.com/games/kulup-efsanesi/
+- **Privacy URL:** https://elockmangames.com/privacy/kulup-efsanesi/
