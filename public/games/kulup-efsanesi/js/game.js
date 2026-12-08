@@ -5389,7 +5389,7 @@
           })()}
         </div>
       </div>
-      <div class="card">
+      ${(window.ElockmanIAP && window.ElockmanIAP.isAvailable && window.ElockmanIAP.isAvailable()) ? `<div class="card">
         <div class="card-header"><div class="card-title">🛒 ${en ? 'Shop & Support' : 'Mağaza & Destek'}</div></div>
         <div class="stack">
           ${(() => {
@@ -5406,7 +5406,7 @@
             `;
           })()}
         </div>
-      </div>
+      </div>` : ''}
       <div class="card">
         <div class="card-header"><div class="card-title">⚙️ ${en ? 'Club Settings' : 'Kulüp Ayarları'}</div></div>
         <div class="stack">

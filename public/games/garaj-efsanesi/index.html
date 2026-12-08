@@ -2042,7 +2042,7 @@
           <button class="btn" id="garajCloudDel" style="padding:6px;font-size:10.5px;color:#f87171">Sil</button>
         </div>
       </div>
-      <div style="border-top:1px dashed rgba(255,255,255,0.1);padding-top:6px;margin-top:2px">
+      <div id="garajIapSection" hidden style="border-top:1px dashed rgba(255,255,255,0.1);padding-top:6px;margin-top:2px">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px">
           <strong style="color:var(--gold)">🛒 Mağaza &amp; Destek</strong>
           <span id="garajIapBadge" style="color:var(--green,#4ade80)" hidden>✓ Reklamsız</span>
@@ -10205,6 +10205,8 @@
       }
       function refreshGarajIapUI() {
         const iap = window.ElockmanIAP;
+        const sec = document.getElementById('garajIapSection');
+        if (sec) sec.hidden = !(iap && iap.isAvailable && iap.isAvailable());
         if (!iap) return;
         const noAds = iap.hasRemoveAds();
         const b = document.getElementById('garajIapBadge');

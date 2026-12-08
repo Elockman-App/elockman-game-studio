@@ -1303,6 +1303,7 @@ function shopHTML(){
    </div></div></div></div>`;
 }
 function openShop(){
+  if(!(window.ElockmanIAP && window.ElockmanIAP.isAvailable && window.ElockmanIAP.isAvailable())) return;
   clearRizaSpotlight();closeShop();audioInit();
   document.body.insertAdjacentHTML('beforeend',shopHTML());
   const el=$('#shop-modal');
@@ -1451,7 +1452,7 @@ function topBar(){
     ${adBtn}
     <span class="chip gold">💰 ${tl(S.money)}</span>
     <span class="chip">📅 ${t('{d}. gün',{d:S.day})}</span>
-    <button class="btn icon small" data-act="shop" title="${t('Mağaza')}" aria-label="${t('Mağaza')}">🛒</button>
+    ${(window.ElockmanIAP && window.ElockmanIAP.isAvailable && window.ElockmanIAP.isAvailable()) ? `<button class="btn icon small" data-act="shop" title="${t('Mağaza')}" aria-label="${t('Mağaza')}">🛒</button>` : ''}
     <button class="btn icon small" data-act="settings" title="${t('Ayarlar')}" aria-label="${t('Ayarlar')}">⚙️</button>
     <button class="btn gold small" data-act="nextday">${t('Günü bitir')} ›</button>
   </header>`;

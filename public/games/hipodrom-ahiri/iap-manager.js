@@ -198,6 +198,7 @@
     restore,
     hasRemoveAds: () => _removeAds,
     isNative: () => !!getPlugin(),
+    isAvailable: () => !!getPlugin() && !!getApiKey(),
     isConfigured: () => _configured && !!getApiKey(),
     getPrice: (productId, fallback) => _pricesByProductId[productId] || fallback || ''
   };

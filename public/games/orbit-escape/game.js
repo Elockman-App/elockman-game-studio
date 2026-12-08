@@ -1400,6 +1400,8 @@ function boot() {
 
     function refreshOrbitIapUI() {
       const iap = window.ElockmanIAP;
+      const shopCard = $('#orbitShopCard');
+      if (shopCard) shopCard.hidden = !(iap && iap.isAvailable && iap.isAvailable());
       if (!iap) return;
       const noAds = iap.hasRemoveAds();
       const badge = $('#orbitRemoveAdsBadge'), rmBtn = $('#orbitIapRemoveAds'), stBtn = $('#orbitIapStarter');

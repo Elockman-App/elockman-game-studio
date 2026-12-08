@@ -239,7 +239,7 @@
             <button class="btn small" data-act="clouddel">${l("Hesabı Sil")}</button>
           </div>
         </section>
-        <section class="set-card">
+        ${window.ElockmanIAP&&window.ElockmanIAP.isAvailable&&window.ElockmanIAP.isAvailable()?`<section class="set-card">
           <h3>🛒 ${(e.lang||"tr")==="tr"?"Mağaza & Destek":"Shop & Support"}</h3>
           ${(()=>{const u=window.ElockmanIAP,g=!!(e.removeAds||u&&u.hasRemoveAds()),f=u&&u.getPrice(u.PRODUCTS.REMOVE_ADS,"$2.99")||"$2.99",m=u&&u.getPrice(u.PRODUCTS.STARTER_PACK,"$1.99")||"$1.99",y=(e.lang||"tr")==="tr";return`
               <div class="acts" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
@@ -250,7 +250,7 @@
                 <button class="btn small" data-act="iaprestore">↺ ${y?"Satın Alımları Geri Yükle":"Restore Purchases"}</button>
               </div>
             `})()}
-        </section>
+        </section>`:""}
         <section class="set-card">
           <h3>ℹ️ ${l("Hakkında")}</h3>
           <div class="acts" style="flex-wrap:wrap;gap:8px">
