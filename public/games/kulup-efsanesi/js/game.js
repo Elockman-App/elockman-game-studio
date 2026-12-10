@@ -310,7 +310,7 @@
     try { await A.showRewardVideoAd(); } catch (e) { }
     await closed;
     ADS_BUSY = false;
-    if (RW_GOT) { S.adCount = (S.adCount || 0) + 1; onReward(); saveState(); }
+    if (RW_GOT) { S.adCount = (S.adCount || 0) + 1; if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') window.ElockmanCloud.logEvent('ad_rv_complete', { ad_network: 'admob', mode: 'native' }); onReward(); saveState(); }
     else showToast('Yayın tamamlanmadı, sponsor ödemesi yapılmadı.');
     adsLoad();
     if (!matchState.running) renderCurrentTab();
@@ -325,7 +325,7 @@
     if (Date.now() - LAST_INTER < ADS.interGapMs) return;
     ADS_BUSY = true; IN_READY = false; LAST_INTER = Date.now();
     const closed = adWait();
-    try { await A.showInterstitial(); await closed; } catch (e) { AD_CLOSED = null; }
+    try { await A.showInterstitial(); await closed; if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') window.ElockmanCloud.logEvent('ad_int_show', { ad_network: 'admob', match_count: S.matchCount }); } catch (e) { AD_CLOSED = null; }
     ADS_BUSY = false;
     adsLoad();
   }
@@ -4738,6 +4738,9 @@
       }, 1200);
     } else {
       maybeCheckWeeklyDilemma();
+    }
+    if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') {
+      window.ElockmanCloud.logEvent('core_loop_complete', { result: res, week: S.week });
     }
     maybeInterstitial();
   }

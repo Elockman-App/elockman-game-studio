@@ -101,6 +101,15 @@
     const storageKey = 'elockman-admob-daily-' + config.gameKey;
     let memoryDailyRecord = { date: getTodayKey(), count: 0 };
 
+    function trackAdEvent(eventName, extra) {
+      try {
+        const ec = root && root.ElockmanCloud;
+        if (ec && typeof ec.logEvent === 'function') {
+          ec.logEvent(eventName, Object.assign({ ad_network: 'admob', game_key: config.gameKey || '' }, extra || {}));
+        }
+      } catch (e) {}
+    }
+
     function readDailyRecord() {
       if (typeof config.getDailyRecord === 'function') {
         try {
@@ -400,6 +409,7 @@
             });
           }
           incrementDaily();
+          trackAdEvent('ad_rv_complete', { mode: 'web_sim' });
           if (typeof onReward === 'function') onReward();
           return true;
         } finally {
@@ -431,6 +441,7 @@
         await closePromise;
         if (state.rwGot) {
           incrementDaily();
+          trackAdEvent('ad_rv_complete', { mode: 'native' });
           if (typeof onReward === 'function') onReward();
           return true;
         }
@@ -481,6 +492,7 @@
         });
         await plugin.showInterstitial();
         await closePromise;
+        trackAdEvent('ad_int_show', { run_count: count });
         return true;
       } catch (err) {
         return false;

@@ -17,20 +17,62 @@
   };
 
   const SDK_VER = '11.1.0';
+  const APP_CHECK_SITE_KEY = ''; // Set reCAPTCHA v3 / Enterprise site key in Firebase Console when App Check enforcement is ready
   const SDK_URLS = [
     'vendor/firebase/firebase-app-compat.js',
     'vendor/firebase/firebase-auth-compat.js',
     'vendor/firebase/firebase-firestore-compat.js'
   ];
+  const ANALYTICS_SDK_URL = 'vendor/firebase/firebase-analytics-compat.js';
+  const APP_CHECK_SDK_URL = 'vendor/firebase/firebase-app-check-compat.js';
 
   let _cfg = null;
   let _auth = null;
   let _db = null;
+  let _analytics = null;
+  let _appCheck = null;
   let _user = null;
   let _sdkPromise = null;
   let _syncTimer = null;
   let _lastSyncAt = 0;
   let _lastErr = '';
+  let _sessionStarted = false;
+  const _analyticsQueue = [];
+
+  function detectPlatform() {
+    const cap = root.Capacitor;
+    if (cap && typeof cap.getPlatform === 'function') {
+      const p = String(cap.getPlatform() || '').toLowerCase();
+      if (p === 'ios' || p === 'android') return p;
+    }
+    return 'web';
+  }
+
+  function sanitizeParams(params) {
+    const out = {};
+    if (!params || typeof params !== 'object') return out;
+    const keys = Object.keys(params).slice(0, 20);
+    for (const k of keys) {
+      const key = String(k).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40);
+      if (!key) continue;
+      const v = params[k];
+      if (v === undefined || v === null) continue;
+      if (typeof v === 'number' || typeof v === 'boolean') out[key] = v;
+      else out[key] = String(v).slice(0, 100);
+    }
+    return out;
+  }
+
+  function flushAnalyticsQueue() {
+    if (!_analytics || !_analyticsQueue.length) return;
+    while (_analyticsQueue.length) {
+      const item = _analyticsQueue.shift();
+      try {
+        if (item.type === 'event') _analytics.logEvent(item.name, item.params);
+        else if (item.type === 'prop') _analytics.setUserProperties(item.props);
+      } catch (e) {}
+    }
+  }
 
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -56,8 +98,24 @@
         if (!root.firebase.apps.length) {
           root.firebase.initializeApp(FIREBASE_CONFIG);
         }
+        if (APP_CHECK_SITE_KEY) {
+          try {
+            if (!root.firebase.appCheck) await loadScript(APP_CHECK_SDK_URL);
+            if (typeof root.firebase.appCheck === 'function' && !_appCheck) {
+              _appCheck = root.firebase.appCheck();
+              _appCheck.activate(APP_CHECK_SITE_KEY, true);
+            }
+          } catch (acErr) {}
+        }
         _auth = root.firebase.auth();
         _db = root.firebase.firestore();
+        try {
+          if (!root.firebase.analytics) await loadScript(ANALYTICS_SDK_URL);
+          if (typeof root.firebase.analytics === 'function' && !_analytics) {
+            _analytics = root.firebase.analytics();
+            flushAnalyticsQueue();
+          }
+        } catch (anErr) {}
         return true;
       })().catch((err) => {
         _lastErr = err && err.message ? err.message : 'SDK load failed';
@@ -66,6 +124,47 @@
       });
     }
     return _sdkPromise;
+  }
+
+  function logEvent(name, params) {
+    try {
+      const cleanName = String(name || '').replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40);
+      if (!cleanName) return false;
+      const merged = Object.assign(
+        {
+          game_id: (_cfg && _cfg.gameId) ? String(_cfg.gameId) : 'unknown',
+          platform: detectPlatform(),
+          app_version: (_cfg && _cfg.version != null) ? String(_cfg.version) : '1'
+        },
+        sanitizeParams(params)
+      );
+      if (_analytics) {
+        _analytics.logEvent(cleanName, merged);
+        return true;
+      }
+      if (_analyticsQueue.length < 50) {
+        _analyticsQueue.push({ type: 'event', name: cleanName, params: merged });
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setUserProperty(props) {
+    try {
+      const clean = sanitizeParams(props);
+      if (_analytics) {
+        _analytics.setUserProperties(clean);
+        return true;
+      }
+      if (_analyticsQueue.length < 50) {
+        _analyticsQueue.push({ type: 'prop', props: clean });
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function docRef(uid) {
@@ -232,6 +331,11 @@
 
   function init(cfg) {
     _cfg = cfg;
+    if (!_sessionStarted) {
+      _sessionStarted = true;
+      const lang = (typeof navigator !== 'undefined' && navigator.language) ? String(navigator.language).slice(0, 5) : 'unknown';
+      logEvent('game_session_start', { lang });
+    }
     ensureSdk().then((ok) => {
       if (!ok || !_auth) return;
       _auth.onAuthStateChanged((u) => {
@@ -257,6 +361,12 @@
     signInApple,
     signOut,
     deleteAccount,
-    getStatus
+    getStatus,
+    logEvent,
+    setUserProperty
+  };
+  root.ElockmanAnalytics = {
+    logEvent,
+    setUserProperty
   };
 })(typeof window !== 'undefined' ? window : globalThis);

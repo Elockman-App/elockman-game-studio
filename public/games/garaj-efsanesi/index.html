@@ -9150,6 +9150,9 @@
         syncGarajAdButtons();
         modal.classList.add('active');
         saveGame();
+        if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') {
+          window.ElockmanCloud.logEvent('core_loop_complete', { reward: lastRaceReward, race_count: garajRaceCount });
+        }
         if (window.ElockmanAdMob) window.ElockmanAdMob.maybeInterstitial(garajRaceCount);
       }
 

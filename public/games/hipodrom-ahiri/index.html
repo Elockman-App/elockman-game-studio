@@ -1393,7 +1393,7 @@ async function showRewarded(onReward){
   try{await A.showRewardVideoAd();}catch(e){}
   await closed;
   ADS_BUSY=false;applyAudio();
-  if(RW_GOT){S.adCount=(S.adCount||0)+1;onReward();save();}
+  if(RW_GOT){S.adCount=(S.adCount||0)+1;if(window.ElockmanCloud&&window.ElockmanCloud.logEvent) window.ElockmanCloud.logEvent('ad_rv_complete',{ad_network:'admob',mode:'native'});onReward();save();}
   else toast(t('Reklam tamamlanmadı, ödül verilmedi.'));
   adsLoad();if(!RACE) render();
 }
@@ -1405,7 +1405,7 @@ async function maybeInterstitial(){
   if(Date.now()-LAST_INTER<ADS.interGapMs) return;
   ADS_BUSY=true;IN_READY=false;LAST_INTER=Date.now();ttsStop();if(MG) MG.gain.value=0;
   const closed=adWait();
-  try{await A.showInterstitial();await closed;}catch(e){AD_CLOSED=null;}
+  try{await A.showInterstitial();await closed;if(window.ElockmanCloud&&window.ElockmanCloud.logEvent) window.ElockmanCloud.logEvent('ad_int_show',{ad_network:'admob',run_count:S.raceCount});}catch(e){AD_CLOSED=null;}
   ADS_BUSY=false;applyAudio();adsLoad();
 }
 function adCashHTML(){
@@ -2986,6 +2986,7 @@ function finish(){
   let gain='';
   if(Math.random()<0.6){const k=pick(['spd','sta','fin']);if(h[k]<Math.min(99,potOf(h))){h[k]++;gain=' '+t('Tecrübe: {s} +1.',{s:t(({spd:'Hız',sta:'Dayanıklılık',fin:'Atak'})[k])});}}
   r.done=true;save();
+  if(window.ElockmanCloud&&window.ElockmanCloud.logEvent) window.ElockmanCloud.logEvent('core_loop_complete',{pos:pos+1,won:pos===0,prize:prize||0});
   
   const rows=o.map((x,i)=>{const gap=i?margin((x.ft-o[i-1].ft)*x.v):'';
     return `<tr class="${x.isP?'me':''}"><td>${i+1}</td><td>${esc(x.name)}</td><td>${fmtT(x.ft)}</td><td>${gap}</td><td>${i<5?tl(r.purse*PRIZE[i]):''}</td></tr>`;}).join('');

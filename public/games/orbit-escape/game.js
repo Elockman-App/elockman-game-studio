@@ -1297,6 +1297,9 @@ function boot() {
     playSfx(state.hearts ? 'win' : 'lose');
     orbitRunCount++;
     syncOrbitAdButtons();
+    if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') {
+      window.ElockmanCloud.logEvent('core_loop_complete', { score: state.score, tickets: state.tickets, win: state.hearts > 0 });
+    }
     if (window.ElockmanAdMob) window.ElockmanAdMob.maybeInterstitial(orbitRunCount);
   }
 
