@@ -169,6 +169,11 @@
     if (!name) return;
     const payload = Object.assign({ game_id: _gameId, platform: isNative() ? 'native' : 'web' }, params || {});
     try {
+      if (window.ElockmanCloud && typeof window.ElockmanCloud.logEvent === 'function') {
+        window.ElockmanCloud.logEvent(String(name), payload);
+      }
+    } catch (e) {}
+    try {
       const fa = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAnalytics;
       if (fa && typeof fa.logEvent === 'function') {
         fa.logEvent({ name: String(name), params: payload }).catch(() => {});
