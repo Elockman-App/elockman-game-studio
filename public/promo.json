@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:05:00Z",
+  "updatedAt": "2026-12-14T21:15:00Z",
   "studioUrl": "https://elockmangames.com",
   "playDevUrl": "https://play.google.com/store/apps/dev?id=6034929488947548242",
   "games": [
@@ -23,7 +23,7 @@
       "icon": "https://elockmangames.com/assets/icons/ring-tycoon.webp",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.ringtycoon",
       "webUrl": "https://elockmangames.com/games/ring-tycoon/",
-      "liveOnPlay": false
+      "liveOnPlay": true
     },
     {
       "id": "orbit-escape",
