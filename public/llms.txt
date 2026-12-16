@@ -20,8 +20,8 @@
 - X (Twitter): https://x.com/elockmangames
 
 ## Games Portfolio (5 Titles)
-1. **Hipodrom Ahırı: At Yarışı (Horse Racing & Stable Manager)** — Live on Google Play (`v1.7.4`, `v1.7.5` Android & iOS `Build 15` in Review; `com.hipodrom.ahiri`). Web playable: https://elockmangames.com/games/hipodrom-ahiri/
+1. **Hipodrom Ahırı: At Yarışı (Horse Racing & Stable Manager)** — Live on Google Play (`v1.7.5`, PEGI 3), iOS `Build 15` in Review (`com.hipodrom.ahiri`). Web playable: https://elockmangames.com/games/hipodrom-ahiri/
 2. **Ring Efsanesi (Ring Tycoon: Boxing Manager)** — Live on Google Play (`v1.1.1`; `com.elockman.ringtycoon`), iOS queued. Web playable: https://elockmangames.com/games/ring-tycoon/
-3. **Orbit Escape** — One-tap space arcade runner (Closed Testing `12/12 · Day 7/14 · v1.1.3`; `com.elockman.orbitescape`). Web playable: https://elockmangames.com/games/orbit-escape/
+3. **Orbit Escape** — One-tap space arcade runner (Closed Testing `12/12 · Day 8/14 · v1.1.3`; `com.elockman.orbitescape`). Web playable: https://elockmangames.com/games/orbit-escape/
 4. **Garaj Efsanesi (Garage Legend)** — Car restoration, tuning & drag racing (Closed Testing `6/12 · v1.2.4`; `com.elockman.garajefsanesi`). Web playable: https://elockmangames.com/games/garaj-efsanesi/
 5. **Kulüp Efsanesi (Club Legend)** — Football club & stadium manager (Closed Testing `4/12 · v1.3.4`; `com.elockman.kulupefsanesi`). Web playable: https://elockmangames.com/games/kulup-efsanesi/

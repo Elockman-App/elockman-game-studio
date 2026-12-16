@@ -17,7 +17,7 @@
 Hipodrom Ahırı is an offline-capable horse racing simulation and stable tycoon game where players build a racing stable from scratch, recruit or breed champion thoroughbreds, hire skilled jockeys, upgrade stable/track/vet/feed facilities, and control real-time race pacing (sprint, save stamina, whip timing) across turf and dirt tracks up to the final 400m photo finish. The game is free to download and uses purely virtual in-game coins with no real-money wagering; Android and Web builds support optional rewarded ads and optional cloud save synchronization, whereas the iOS App Store build (1.7.5) stores progress strictly on-device with no real-money IAP.
 
 - **Genre:** Sports Simulation / Horse Racing Tycoon
-- **Release Status:** Live on Google Play Production (`v1.7.4` live, `v1.7.5` update in Google Play review; `com.hipodrom.ahiri`); iOS `Build 15` in App Store Review
+- **Release Status:** Live on Google Play Production (`v1.7.5`, PEGI 3; `com.hipodrom.ahiri`); iOS `Build 15` in App Store Review
 - **Platforms:** Android, iOS (upcoming), Web Browser
 - **Languages Supported:** Turkish (TR), English (EN), German (DE), Japanese (JP), French (FR)
 - **Offline Playability:** 100% offline core gameplay (internet required only for optional rewarded ads or optional Android/Web cloud sync; iOS 1.7.5 is local-only)
@@ -49,7 +49,7 @@ Ring Efsanesi (English title: Ring Tycoon) is a boxing gym tycoon and tactical f
 Orbit Escape is a one-tap vertical space survival arcade runner set in deep orbit. Players tap to launch between shifting planetary gravity wells, dodge orbital debris and asteroid fields, chain precision gravity slingshots, and collect energy cores to unlock ships while chasing higher survival distances and combo scores. Built for instant 60 FPS portrait-mode reflex gameplay on phones and browsers, Orbit Escape requires no internet connection for core runs.
 
 - **Genre:** Action Arcade / One-Tap Space Runner
-- **Release Status:** Google Play Closed Testing (`12/12` testers, Day `7/14`, `v1.1.3`; `com.elockman.orbitescape`); iOS build queued
+- **Release Status:** Google Play Closed Testing (`12/12` testers, Day `8/14`, `v1.1.3`; `com.elockman.orbitescape`); iOS build queued
 - **Platforms:** Android (Closed Beta), iOS (upcoming), Web Browser
 - **Languages Supported:** Turkish (TR), English (EN)
 - **Offline Playability:** 100% offline core gameplay
