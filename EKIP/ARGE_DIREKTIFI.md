@@ -1,25 +1,18 @@
-# 📋 ELOCKMAN GAME STUDIO — AR-GE & Açık Kaynak Entegrasyon Direktifi
+# AR-GE & Dış Kaynak Güvenlik Direktifi
 
-Bu direktif, Genel Müdürlük tarafından Teknik Lider ve Baş Oyun Tasarımcısına verilmiş resmi araştırma-geliştirme talimatıdır.
+> Bağlı ana belge: [OFIS_KURALLARI.md](../OFIS_KURALLARI.md) · Katalog: [ACIK_KAYNAK_KATALOGU.md](../AR-GE/ACIK_KAYNAK_KATALOGU.md)
 
----
+## Ne Zaman Devreye Girer
+- Stüdyo oyunlarında, `elockmangames.com` web sitesinde veya yerel araçlarda yeni bir açık kaynak kütüphane, CLI veya agent skill'i değerlendirileceğinde.
 
-## 🎯 Amaç ve Kapsam
-Stüdyo oyunlarımızın (**Ring Efsanesi** ve **Hipodrom Ahırı**) geliştirilme hızını artırmak, bellek ve işlemci performansını optimize etmek ve sektör standardı açık kaynaklı kütüphanelerden azami ölçüde faydalanmak.
+## Çıktı
+- Sabit sürüm/commit, kaynak URL, lisans ve güvenlik taraması (betik, kanca, izin, ağ çağrısı) içeren kısa inceleme notu.
 
-## ⚖️ Yasal ve Lisans Kuralı
-1. **Sadece İzin Verilen Lisanslar:**
-   - **MIT License** (Tercih edilen ana lisans)
-   - **Apache 2.0**
-   - **CC0 / Public Domain / Unlicense**
-2. **Yasaklı / Dikkat Edilmesi Gereken Lisanslar:**
-   - **GPL / AGPL:** Bulaşıcıdır, ticari stüdyo kodlarının gizliliğini tehlikeye atabileceği için çekirdek mekaniklere doğrudan dahil edilmez (yalnızca mimari referans olarak incelenebilir).
+## Kabul Ölçütü
+1. **Lisans Uygunluğu:** Yalnızca `MIT`, `Apache-2.0` veya `CC0 / Unlicense` uyumlu kaynaklar kabul edilir (`GPL` / `AGPL` doğrudan projeye dahil edilmez).
+2. **Sabit Sürüm & Çalışma Anı Ağ Yasağı:** Çalışma anında uzak `main` dalından canlı talimat veya ikili dosya çeken yapıların ağ bağımlılığı kaldırılmadan/sabitlenmeden varsayılan akışa alınmaz.
+3. **Kancasız & Proje Kapsamlı Başlangıç:** Otomatik `PostToolUse`/`Stop` kancaları etkinleştirilmez; yeni skill/araç yalnız proje kapsamında elle çağrılan denetim olarak başlatılır.
+4. **Örtüşme ve Bağımlılık Kontrolü:** Mevcut onaylı skill'lerle örtüşen adaylar (`Hallmark`, `Unslop`, `frontend-design`, `UI UX Pro Max`, `Taste`) veya saf UI kütüphane/koleksiyonları (`Astryx`, `Hairline`, `awesome-design-md`) gereksiz bağımlılık olarak projeye eklenmez.
 
-## 🛠️ Görev Dağılımı
-* **Teknik Lider:** İndirilen repolardaki kodları inceleyip TypeScript uyumluluğu, paket boyutu ve Vite/Capacitor derleme performansını denetler.
-* **Oyun Tasarımcısı:** Kütüphanelerin sunduğu matematiksel/görsel imkanları oyun mekaniklerine (örneğin boksör prestij puanları, ahır inşaat haritaları) uyarlar.
-* **QA Şefi:** Eklenen her yeni kütüphanenin mevcut 591 test üzerinde sıfır regresyon sağladığını doğrular.
-
----
-*Hazırlayan: Elockman Game Studio Yönetimi*  
-*Konum:* [`AR-GE/ACIK_KAYNAK_KATALOGU.md`](file:///c:/Projeler/elockman-game-studio/AR-GE/ACIK_KAYNAK_KATALOGU.md)
+## Sınırlar
+- İnceleme tamamlanmadan ve Erdem onayı alınmadan paket kurmaz, `npx` çalıştırmaz, kanca etkinleştirmez, global ayar/izin değiştirmez ve proje bağımlılığı eklemez.
