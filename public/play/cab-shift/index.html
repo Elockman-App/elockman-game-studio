@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#192d2b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Cab Shift: Taxi Tycoon</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="dispatch.js"></script>
+  <script defer src="city.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <main class="game" aria-label="Cab Shift: Taxi Tycoon">
+    <header class="masthead">
+      <div class="identity">
+        <div class="brand-icon" aria-hidden="true"><i></i></div>
+        <div><div class="overline">PORT ALDER TAXI CO.</div><h1>Cab Shift<span>.</span></h1></div>
+      </div>
+      <div class="cash"><div class="overline">STAND CASH</div><output id="cash">—</output></div>
+    </header>
+    <section id="map" class="map" aria-label="Ferry Terminal district map">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <div class="map-header">
+        <div class="overline">PORT ALDER, USA</div>
+        <h2>Ferry Terminal</h2>
+      </div>
+      <div class="clock" id="clock">07:10 AM</div>
+      <div id="markers"></div>
+      <div id="map-event" class="map-event" aria-hidden="true" hidden></div>
+      <div id="fleet" class="fleet" aria-label="Fleet status"></div>
+    </section>
+    <section id="console" class="console" aria-label="Dispatch desk">
+      <div class="desk-heading">
+        <div><div class="overline" id="shift-number">SHIFT 01</div><h2 id="shift-name">First Ferry</h2></div>
+        <span id="desk-status" class="desk-status"></span>
+      </div>
+      <div id="contract" class="contract" hidden></div>
+      <div id="calls"></div>
+      <p id="notice" role="status" class="notice">Loading Port Alder…</p>
+    </section>
+    <nav class="bottom" aria-label="Game panels">
+      <button id="dispatch-tab" type="button" aria-current="page"><span class="glyph" aria-hidden="true">◈</span>Dispatch</button>
+      <button id="stand-tab" type="button" aria-haspopup="dialog"><span class="glyph garage" aria-hidden="true">⌂</span>Stand</button>
+      <button id="settings-tab" type="button" aria-haspopup="dialog"><span class="glyph" aria-hidden="true">⚙</span>Settings</button>
+    </nav>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="panel-header"><h2 id="panel-title"></h2><button id="close-panel" type="button" aria-label="Close panel">×</button></header>
+    <div id="panel-content"></div>
+  </dialog>
+</body>
+</html>
