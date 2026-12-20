@@ -58,6 +58,10 @@ Her görevde:
 - **`Vercel Web Design Guidelines` (`vercel-labs/agent-skills`, MIT):** Yalnızca erişilebilirlik ve web arayüzü denetimi içindir (tüm depo paketi alınmaz). Çalışma anında ana daldan kural çeken dinamik bağlantılar kullanılmaz; incelenmiş sabit sürümde yerel salt okunur referans esas alınır.
 - Dış kütüphane veya skill eklemeden önce sürüm/commit, lisans, betik, kanca, izin ve ağ çağrısı kontrolü zorunludur (bkz. [EKIP/ARGE_DIREKTIFI.md](EKIP/ARGE_DIREKTIFI.md)).
 
+### Araç Seçimi (Yerel Varsayılan + Gerektiğinde Google Colab)
+- **Varsayılan Yerel:** Tüm geliştirme, derleme, imza, mağaza işlemleri ve cihaz/emülatör QA testleri **yerelde** yürütülür.
+- **Google Colab İstisnası:** Toplu görsel/video/ses QA veya sentetik oyun dengesi simülasyonunda yerel işlem yavaş kalırsa Colab kullanılabilir (**CPU önce**; **GPU sadece gerekirse** ve mevcut paket kotasında). Ücretli işlem, kişisel veri/özel kod/anahtar yükleme ve geniş Drive izni yasaktır. Ayrıntı: [elockman_master_plan_2026.md](file:///C:/Users/erdem/.gemini/antigravity/brain/5c7dd601-b480-4819-b18c-2e4f3f91e1e5/elockman_master_plan_2026.md) (*Google Colab — gerektiğinde*).
+
 ---
 
 ## 4. Kanıt, Raporlama ve Belgeler
