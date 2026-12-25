@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:05:00Z",
+  "updatedAt": "2026-12-26T00:00:00Z",
   "studioUrl": "https://elockmangames.com",
   "playDevUrl": "https://play.google.com/store/apps/dev?id=6034929488947548242",
   "games": [
@@ -34,7 +34,7 @@
       "icon": "https://elockmangames.com/assets/icons/orbit-escape.webp",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.elockman.orbitescape",
       "webUrl": "https://elockmangames.com/games/orbit-escape/",
-      "liveOnPlay": false
+      "liveOnPlay": true
     },
     {
       "id": "garaj-efsanesi",
